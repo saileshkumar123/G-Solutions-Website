@@ -64,7 +64,7 @@
 }
 
 .media img {
-  height: 14.5rem;
+  height: clamp(13rem, 42vw, 22rem);
 }
 
 @media (min-width: 900px) {

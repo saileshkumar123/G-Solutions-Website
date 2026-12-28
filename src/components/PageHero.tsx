@@ -39,7 +39,8 @@ export function PageHero({ title, eyebrow, lead, image, children }: PageHeroProp
           animate="visible"
           transition={{ duration: duration.slow, ease }}
         >
-          <Photo name={image} sizes="(min-width: 900px) 46vw, 100vw" priority />
+          {/* Beside the text the photo is cropped to a tall shape, so it needs more than its own width. */}
+          <Photo name={image} sizes="(min-width: 1600px) 46vw, (min-width: 900px) 46rem, 100vw" priority />
         </Parallax>
       )}
     </section>

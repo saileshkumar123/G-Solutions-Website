@@ -162,7 +162,10 @@ export default function PharmacyProjectsPage() {
             </Reveal>
           ))}
           <Reveal as="li" index={2} variant="scaleIn" className={styles.photoCell}>
-            <Photo name="pharmacognosy" sizes="(min-width: 980px) 31vw, (min-width: 640px) 46vw, 92vw" />
+            <Photo
+              name="pharmacognosy"
+              sizes="(min-width: 1360px) 26rem, (min-width: 980px) 31vw, (min-width: 640px) 46vw, 92vw"
+            />
           </Reveal>
         </ul>
       </Section>

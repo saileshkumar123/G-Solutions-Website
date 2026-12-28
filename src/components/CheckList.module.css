@@ -34,8 +34,7 @@
   color: var(--error);
 }
 
-@media (min-width: 640px) {
-  .twoColumns {
-    grid-template-columns: 1fr 1fr;
-  }
+/* Two columns when the list itself has room for them, whatever the screen width. The 40% stops a third. */
+.twoColumns {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15rem, 40%)), 1fr));
 }

@@ -1,7 +1,8 @@
 import { useReducedMotion, useScroll, useTransform } from 'motion/react';
 import * as m from 'motion/react-m';
 import type { ComponentProps } from 'react';
-import { isSmallScreen } from '../lib/motion';
+import { useMediaQuery } from '../hooks/useMediaQuery';
+import { SMALL_SCREEN_QUERY } from '../lib/motion';
 
 interface ParallaxProps extends Omit<ComponentProps<typeof m.div>, 'style'> {
   /** Pixels moved by the time the first 800px of the page have scrolled past. */
@@ -11,9 +12,11 @@ interface ParallaxProps extends Omit<ComponentProps<typeof m.div>, 'style'> {
 /** Lets a hero visual trail slightly behind the scroll. For content at the top of a page. */
 export function Parallax({ distance = 70, ...props }: ParallaxProps) {
   // MotionConfig does not cover values driven by scroll, so reduced motion is checked here.
-  const isStill = useReducedMotion() || isSmallScreen;
+  const reducedMotion = useReducedMotion();
+  const isSmallScreen = useMediaQuery(SMALL_SCREEN_QUERY);
+  const travel = reducedMotion || isSmallScreen ? 0 : distance;
   const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 800], [0, distance]);
+  const y = useTransform(() => Math.min(Math.max(scrollY.get() / 800, 0), 1) * travel);
 
-  return <m.div {...props} {...(!isStill && { style: { y } })} />;
+  return <m.div {...props} style={{ y }} />;
 }

@@ -63,9 +63,20 @@
   color: var(--white);
   text-decoration-color: rgb(224 189 107 / 45%);
   text-underline-offset: 4px;
-  overflow-wrap: break-word;
-  word-break: normal;
+  /* Unlike break-word, this also lets the grid column shrink below a long email address. */
+  overflow-wrap: anywhere;
   transition: color 0.2s;
+}
+
+@media (pointer: coarse) {
+  .details dd {
+    gap: 0;
+    margin-top: 0;
+  }
+
+  .details a {
+    padding-block: 0.6rem;
+  }
 }
 
 .details a:hover {

@@ -109,6 +109,21 @@
   font-size: 0.9375rem;
 }
 
+@media (pointer: coarse) {
+  .clearFile {
+    min-height: 44px;
+  }
+
+  .consent label {
+    padding-block: 0.6rem;
+  }
+
+  .consent input[type='checkbox'] {
+    width: 24px;
+    height: 24px;
+  }
+}
+
 @media (min-width: 640px) {
   .form {
     grid-template-columns: 1fr 1fr;

@@ -40,6 +40,10 @@ const promises = [
   { power: 3, word: 'Goal', text: 'Helping customers move towards their academic objectives.' },
 ];
 
+// On wide screens the first two services share a row and the other three share the next one.
+const FEATURED_PHOTO_SIZES = '(min-width: 1360px) 39.5rem, (min-width: 640px) 47vw, 92vw';
+const PHOTO_SIZES = '(min-width: 1360px) 26rem, (min-width: 980px) 31vw, (min-width: 640px) 47vw, 92vw';
+
 export function HomePage() {
   usePageMeta(
     'Academic & Research Solutions',
@@ -84,7 +88,7 @@ export function HomePage() {
             <Reveal as="li" key={slug} index={index % 3} className={styles.service}>
               <Link to={to}>
                 <div className={styles.servicePhoto}>
-                  <Photo name={image} sizes="(min-width: 640px) 47vw, 92vw" />
+                  <Photo name={image} sizes={index < 2 ? FEATURED_PHOTO_SIZES : PHOTO_SIZES} />
                 </div>
                 <div className={styles.serviceBody}>
                   <span className={styles.serviceIndex}>{String(index + 1).padStart(2, '0')}</span>

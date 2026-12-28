@@ -181,7 +181,7 @@ export function HomeHero() {
                 animate={position === index ? 'visible' : 'hidden'}
                 aria-hidden={position !== index}
               >
-                <Photo name={image} sizes="(min-width: 768px) 50vw, 90vw" priority={position === 0} />
+                <Photo name={image} sizes="(min-width: 1360px) 38rem, (min-width: 768px) 45vw, 16rem" priority={position === 0} />
               </m.div>
             ))}
           </div>

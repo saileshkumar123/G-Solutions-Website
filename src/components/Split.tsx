@@ -20,7 +20,7 @@ export function Split({ image, children, imageFirst = false }: SplitProps) {
         {children}
       </Reveal>
       <Reveal className={styles.media} index={1} variant="scaleIn">
-        <Photo name={image} sizes="(min-width: 900px) 46vw, 92vw" />
+        <Photo name={image} sizes="(min-width: 1360px) 37.5rem, (min-width: 900px) 46vw, 92vw" />
       </Reveal>
     </div>
   );

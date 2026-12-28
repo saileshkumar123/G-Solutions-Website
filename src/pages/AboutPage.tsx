@@ -31,7 +31,7 @@ const values = [
   },
 ];
 
-export default function AboutPage() {
+export function AboutPage() {
   usePageMeta(
     'About Us',
     'G³ SOLUTIONS is an academic and research solutions company supporting students, researchers and educational professionals, with an initial focus on Pharmacy and Healthcare.',

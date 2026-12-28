@@ -23,7 +23,7 @@ const resources = [
 
 const SERVICE = 'educational-resources';
 
-export default function EducationalPage() {
+export function EducationalPage() {
   usePageMeta(
     'Educational Resources',
     'Pharmacy subject notes, study materials, seminar presentations, academic posters and examination preparation resources.',

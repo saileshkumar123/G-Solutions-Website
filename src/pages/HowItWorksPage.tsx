@@ -30,7 +30,7 @@ const steps = [
   },
 ];
 
-export default function HowItWorksPage() {
+export function HowItWorksPage() {
   usePageMeta(
     'How It Works',
     'Seven clear steps from your first enquiry to delivery: discussion, quotation, confirmation, execution, quality review and delivery.',

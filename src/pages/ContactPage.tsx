@@ -9,7 +9,7 @@ import { contact, mailtoUrl, whatsappUrl } from '../config/contact';
 import { usePageMeta } from '../hooks/usePageMeta';
 import styles from './ContactPage.module.css';
 
-export default function ContactPage() {
+export function ContactPage() {
   usePageMeta(
     'Contact Us',
     'Contact G³ SOLUTIONS by WhatsApp, phone or email, or send an enquiry about your project, research or documentation need.',

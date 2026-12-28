@@ -10,7 +10,7 @@ import { services } from '../data/services';
 import { usePageMeta } from '../hooks/usePageMeta';
 import styles from './ServicesPage.module.css';
 
-export default function ServicesPage() {
+export function ServicesPage() {
   usePageMeta(
     'Our Services',
     'Academic project support, research and publication support, scientific documentation, educational resources and printing for students, researchers and institutions.',

@@ -15,7 +15,7 @@ const notProvided = [
   'Work intended to misrepresent a student’s knowledge or research contribution',
 ];
 
-export default function IntegrityPage() {
+export function IntegrityPage() {
   usePageMeta(
     'Academic Integrity',
     'Our commitment to honesty, originality and genuine learning, and the work we do not provide.',

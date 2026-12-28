@@ -113,7 +113,7 @@ const process = [
 
 const SERVICE = 'academic-project-support';
 
-export default function PharmacyProjectsPage() {
+export function PharmacyProjectsPage() {
   usePageMeta(
     'Pharmacy Projects',
     'Pharmacy academic project guidance and documentation support for D.Pharm, B.Pharm, M.Pharm, Pharm.D and Ph.D. students.',

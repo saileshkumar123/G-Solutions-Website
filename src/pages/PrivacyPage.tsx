@@ -3,7 +3,7 @@ import { PageHero } from '../components/PageHero';
 import { contact, mailtoUrl } from '../config/contact';
 import { usePageMeta } from '../hooks/usePageMeta';
 
-export default function PrivacyPage() {
+export function PrivacyPage() {
   usePageMeta('Privacy Policy', 'How G³ SOLUTIONS handles personal information and academic documents.');
 
   return (

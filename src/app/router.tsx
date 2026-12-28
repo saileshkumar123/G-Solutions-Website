@@ -1,25 +1,23 @@
-import { lazy } from 'react';
 import { createBrowserRouter } from 'react-router';
+import { AboutPage } from '../pages/AboutPage';
+import { ContactPage } from '../pages/ContactPage';
+import { DepartmentsPage } from '../pages/DepartmentsPage';
+import { EducationalPage } from '../pages/EducationalPage';
+import { FaqPage } from '../pages/FaqPage';
 import { HomePage } from '../pages/HomePage';
+import { HowItWorksPage } from '../pages/HowItWorksPage';
+import { IntegrityPage } from '../pages/IntegrityPage';
+import { NotFoundPage } from '../pages/NotFoundPage';
+import { PharmacyProjectsPage } from '../pages/PharmacyProjectsPage';
+import { PrintingPage } from '../pages/PrintingPage';
+import { PrivacyPage } from '../pages/PrivacyPage';
+import { ResearchPage } from '../pages/ResearchPage';
+import { ScientificPage } from '../pages/ScientificPage';
+import { ServicesPage } from '../pages/ServicesPage';
+import { TermsPage } from '../pages/TermsPage';
+import { WhyChooseUsPage } from '../pages/WhyChooseUsPage';
 import { Layout } from './Layout';
 import { RouteError } from './RouteError';
-
-const AboutPage = lazy(() => import('../pages/AboutPage'));
-const ServicesPage = lazy(() => import('../pages/ServicesPage'));
-const PharmacyProjectsPage = lazy(() => import('../pages/PharmacyProjectsPage'));
-const ResearchPage = lazy(() => import('../pages/ResearchPage'));
-const ScientificPage = lazy(() => import('../pages/ScientificPage'));
-const EducationalPage = lazy(() => import('../pages/EducationalPage'));
-const PrintingPage = lazy(() => import('../pages/PrintingPage'));
-const DepartmentsPage = lazy(() => import('../pages/DepartmentsPage'));
-const WhyChooseUsPage = lazy(() => import('../pages/WhyChooseUsPage'));
-const HowItWorksPage = lazy(() => import('../pages/HowItWorksPage'));
-const FaqPage = lazy(() => import('../pages/FaqPage'));
-const ContactPage = lazy(() => import('../pages/ContactPage'));
-const IntegrityPage = lazy(() => import('../pages/IntegrityPage'));
-const PrivacyPage = lazy(() => import('../pages/PrivacyPage'));
-const TermsPage = lazy(() => import('../pages/TermsPage'));
-const NotFoundPage = lazy(() => import('../pages/NotFoundPage'));
 
 export const router = createBrowserRouter(
   [

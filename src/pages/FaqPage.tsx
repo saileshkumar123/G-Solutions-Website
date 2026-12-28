@@ -5,7 +5,7 @@ import { Section } from '../components/Section';
 import { faqs } from '../data/faqs';
 import { usePageMeta } from '../hooks/usePageMeta';
 
-export default function FaqPage() {
+export function FaqPage() {
   usePageMeta(
     'Frequently Asked Questions',
     'Answers about B.Pharm and M.Pharm support, publication assistance, laboratory testing, pricing, timelines and revisions.',

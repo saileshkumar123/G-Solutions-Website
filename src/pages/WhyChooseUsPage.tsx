@@ -57,7 +57,7 @@ const differences = [
   },
 ];
 
-export default function WhyChooseUsPage() {
+export function WhyChooseUsPage() {
   usePageMeta(
     'Why Choose Us',
     'Pharmacy-focused knowledge, personalized guidance, transparent pricing, confidentiality and ethical academic support.',

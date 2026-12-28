@@ -43,7 +43,7 @@ const futureDisciplines = [
   'Allied Health Sciences',
 ];
 
-export default function DepartmentsPage() {
+export function DepartmentsPage() {
   usePageMeta(
     'Departments We Serve',
     'Academic support for D.Pharm, B.Pharm, M.Pharm, Pharm.D and Ph.D. research scholars across Pharmacy and Healthcare.',

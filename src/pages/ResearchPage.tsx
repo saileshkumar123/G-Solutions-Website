@@ -54,7 +54,7 @@ const workflow = [
 
 const SERVICE = 'research-publication-support';
 
-export default function ResearchPage() {
+export function ResearchPage() {
   usePageMeta(
     'Research & Publication',
     'Manuscript editing, formatting, reference management, journal selection and submission guidance for researchers and students.',

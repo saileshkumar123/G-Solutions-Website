@@ -1,6 +1,6 @@
 import { AnimatePresence, domAnimation, LazyMotion, MotionConfig } from 'motion/react';
 import * as m from 'motion/react-m';
-import { Suspense, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation, useOutlet } from 'react-router';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
@@ -36,10 +36,8 @@ export function Layout() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: duration.fast }}
             >
-              <Suspense fallback={<PageLoading />}>
-                <PageArrival />
-                {outlet}
-              </Suspense>
+              <PageArrival />
+              {outlet}
             </m.div>
           </AnimatePresence>
         </main>
@@ -47,14 +45,5 @@ export function Layout() {
         <WhatsAppFloat />
       </MotionConfig>
     </LazyMotion>
-  );
-}
-
-function PageLoading() {
-  return (
-    <div className={styles.loading} role="status">
-      <span className={styles.spinner} aria-hidden="true" />
-      Loading page…
-    </div>
   );
 }

@@ -2,7 +2,7 @@ import { Button } from '../components/Button';
 import { MessagePanel } from '../components/MessagePanel';
 import { usePageMeta } from '../hooks/usePageMeta';
 
-export default function NotFoundPage() {
+export function NotFoundPage() {
   usePageMeta('Page not found', 'This page does not exist.');
 
   return (

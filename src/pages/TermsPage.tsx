@@ -4,7 +4,7 @@ import { PageHero } from '../components/PageHero';
 import { contact, mailtoUrl } from '../config/contact';
 import { usePageMeta } from '../hooks/usePageMeta';
 
-export default function TermsPage() {
+export function TermsPage() {
   usePageMeta('Terms & Conditions', 'Terms of service for customers of G³ SOLUTIONS.');
 
   return (

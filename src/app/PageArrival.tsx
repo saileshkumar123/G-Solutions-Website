@@ -12,8 +12,8 @@ window.addEventListener('load', () => (history.scrollRestoration = 'manual'));
 window.addEventListener('pagehide', () => (history.scrollRestoration = 'auto'));
 
 /**
- * Sets scroll position and focus when a page appears. Rendered beside the lazy page inside
- * the same Suspense boundary, so it runs only once that page's content is in the DOM.
+ * Sets scroll position and focus when a page appears. Rendered beside the page so it runs
+ * once that page's content is in the DOM.
  */
 export function PageArrival() {
   const { key, hash } = useLocation();

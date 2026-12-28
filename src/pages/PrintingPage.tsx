@@ -33,7 +33,7 @@ const printingProcess = [
 
 const SERVICE = 'printing-documentation';
 
-export default function PrintingPage() {
+export function PrintingPage() {
   usePageMeta(
     'Printing & Documentation',
     'Academic printing and binding for project reports, dissertations and theses, with spiral, soft and hard binding options.',

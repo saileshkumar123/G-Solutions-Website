@@ -54,7 +54,7 @@ const qualityChecks = [
 
 const SERVICE = 'scientific-laboratory-documentation';
 
-export default function ScientificPage() {
+export function ScientificPage() {
   usePageMeta(
     'Scientific & Laboratory Documentation',
     'Presentation of genuine FTIR, UV, calibration, dissolution and stability data, with formatted analytical reports, graphs and tables.',

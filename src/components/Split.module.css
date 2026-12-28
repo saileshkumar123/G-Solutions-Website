@@ -1,0 +1,42 @@
+.split {
+  display: grid;
+  gap: 2.25rem;
+}
+
+.content {
+  display: grid;
+  gap: 1.1rem;
+  align-content: center;
+  justify-items: start;
+}
+
+.content p {
+  color: var(--muted);
+}
+
+.media {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.media img {
+  transition: transform 0.9s var(--ease);
+}
+
+@media (hover: hover) {
+  .media:hover img {
+    transform: scale(1.03);
+  }
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(3rem, 6vw, 5.5rem);
+    align-items: center;
+  }
+
+  .imageFirst .media {
+    order: -1;
+  }
+}

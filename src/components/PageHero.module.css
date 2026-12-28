@@ -1,0 +1,66 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy);
+  color: var(--on-navy);
+}
+
+.inner {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.copy {
+  max-width: 46rem;
+}
+
+.copy h1 {
+  color: var(--white);
+  font-size: clamp(2.15rem, 4.4vw, 3.4rem);
+}
+
+.copy p {
+  max-width: 38rem;
+  margin-top: 1.25rem;
+  font-size: 1.1875rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+
+.media img {
+  height: 15rem;
+}
+
+@media (min-width: 900px) {
+  .withImage .inner {
+    display: flex;
+    align-items: center;
+    min-height: 27rem;
+  }
+
+  .withImage .copy {
+    width: 50%;
+    padding-right: 1.5rem;
+  }
+
+  /* The offset between the two curves leaves a gold crescent, echoing the logo. */
+  .media {
+    position: absolute;
+    inset: 0 0 0 54%;
+    overflow: hidden;
+    border-radius: 34% 0 0 34% / 50% 0 0 50%;
+    background: linear-gradient(200deg, #8a6417, var(--gold-light) 45%, var(--gold));
+  }
+
+  .media img {
+    position: absolute;
+    inset: 0 0 0 14px;
+    width: calc(100% - 14px);
+    height: 100%;
+    border-radius: 36% 0 0 36% / 52% 0 0 48%;
+  }
+}

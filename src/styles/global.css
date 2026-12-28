@@ -1,0 +1,144 @@
+:root {
+  --navy: #0b1d3a;
+  --navy-raised: #142b50;
+  --navy-line: #2b4168;
+  --gold: #bd9135;
+  --gold-light: #e0bd6b;
+  --gold-ink: #82601b;
+  --ink: #17243a;
+  --muted: #50607a;
+  --on-navy: #d3dcea;
+  --paper: #f5f7fa;
+  --line: #dde4ed;
+  --white: #fff;
+  --error: #b3261e;
+
+  --font-display: 'Playfair Display Variable', Georgia, serif;
+  --font-body: 'DM Sans Variable', system-ui, sans-serif;
+
+  --radius: 6px;
+  --radius-lg: 14px;
+  --header-height: 76px;
+  --section-space: clamp(4rem, 8vw, 7rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 1.5rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.3rem, 5vw, 3.75rem);
+}
+
+h2 {
+  color: var(--navy);
+  font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+}
+
+h3 {
+  color: var(--navy);
+  font-size: 1.1875rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+::selection {
+  background: var(--gold-light);
+  color: var(--navy);
+}
+
+.container {
+  width: min(1200px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

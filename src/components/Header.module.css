@@ -1,0 +1,119 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: var(--header-height);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+}
+
+.brand strong {
+  display: block;
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.brand small {
+  display: block;
+  color: var(--gold-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.desktopNav {
+  display: none;
+}
+
+.link {
+  position: relative;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 550;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-right: -0.6rem;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.mobileNav {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  display: grid;
+  height: calc(100dvh - var(--header-height));
+  padding: 0.75rem 1.25rem 6rem;
+  overflow-y: auto;
+  align-content: start;
+  background: var(--white);
+}
+
+.mobileNav .link {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.125rem;
+}
+
+.mobileNav .active {
+  color: var(--gold-ink);
+}
+
+@media (min-width: 1080px) {
+  .toggle,
+  .mobileNav {
+    display: none;
+  }
+
+  .desktopNav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.1rem, 2vw, 1.9rem);
+  }
+
+  .desktopNav .link::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: -0.35rem;
+    left: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease);
+  }
+
+  .desktopNav .link:hover::after,
+  .desktopNav .active::after {
+    transform: scaleX(1);
+  }
+}

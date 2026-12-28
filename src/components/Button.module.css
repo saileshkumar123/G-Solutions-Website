@@ -1,0 +1,83 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 50px;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    border-color 0.25s,
+    color 0.25s,
+    transform 0.25s var(--ease);
+}
+
+.button svg {
+  flex: none;
+  transition: transform 0.25s var(--ease);
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.primary {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.navy {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.outline {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.outlineLight {
+  border-color: #6d7f9d;
+  color: var(--white);
+}
+
+.whatsapp {
+  background: #0f7a45;
+  color: var(--white);
+}
+
+@media (hover: hover) {
+  .primary:hover {
+    background: var(--gold-light);
+  }
+
+  .navy:hover {
+    background: var(--navy-raised);
+  }
+
+  .outline:hover {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .outlineLight:hover {
+    border-color: var(--gold-light);
+    color: var(--gold-light);
+  }
+
+  .whatsapp:hover {
+    background: #0b6338;
+  }
+
+  .button:hover svg {
+    transform: translateX(3px);
+  }
+}

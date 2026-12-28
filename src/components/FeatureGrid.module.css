@@ -1,0 +1,53 @@
+.grid {
+  display: grid;
+  gap: 2.25rem 2.5rem;
+}
+
+.feature {
+  position: relative;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.feature::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 2.5rem;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.5s var(--ease);
+}
+
+.feature svg {
+  margin-bottom: 1rem;
+  color: var(--gold-ink);
+}
+
+.feature p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .feature:hover::before {
+    width: 100%;
+  }
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 980px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .four {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

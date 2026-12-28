@@ -1,0 +1,34 @@
+.section {
+  padding-block: var(--section-space);
+}
+
+.paper {
+  background: var(--paper);
+}
+
+.navy {
+  background: var(--navy);
+  color: var(--on-navy);
+}
+
+.navy h2,
+.navy h3 {
+  color: var(--white);
+}
+
+.heading {
+  max-width: 46rem;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.intro {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.1rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.navy .intro {
+  color: var(--on-navy);
+}

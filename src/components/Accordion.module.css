@@ -1,0 +1,54 @@
+.accordion {
+  max-width: 54rem;
+  border-top: 1px solid var(--line);
+}
+
+.item {
+  border-bottom: 1px solid var(--line);
+}
+
+.question {
+  font-family: var(--font-body);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.question button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  padding: 1.3rem 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.question svg {
+  flex: none;
+  color: var(--gold-ink);
+  transition: transform 0.35s var(--ease);
+}
+
+.question button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.question button:hover {
+  color: var(--gold-ink);
+}
+
+.panel {
+  overflow: hidden;
+}
+
+.panel p {
+  max-width: 44rem;
+  padding-bottom: 1.5rem;
+  color: var(--muted);
+}

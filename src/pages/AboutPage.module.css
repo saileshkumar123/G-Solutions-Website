@@ -1,0 +1,22 @@
+.purpose {
+  display: grid;
+  gap: 3rem;
+}
+
+.vision {
+  margin-top: 1.5rem;
+  color: var(--navy);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.5;
+}
+
+.mission {
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .purpose {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+}

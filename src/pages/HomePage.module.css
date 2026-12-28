@@ -1,0 +1,245 @@
+/* Hero */
+
+.hero {
+  overflow: hidden;
+  background: var(--navy);
+  color: var(--on-navy);
+}
+
+.heroGrid {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.hero h1 {
+  color: var(--white);
+}
+
+.hero h1 span {
+  color: var(--gold-light);
+}
+
+.hero p {
+  max-width: 35rem;
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2.25rem;
+}
+
+.heroVisual {
+  position: relative;
+  width: min(100%, 33rem);
+  margin-inline: auto;
+  aspect-ratio: 512 / 500;
+}
+
+.heroPhoto {
+  position: absolute;
+  top: 4%;
+  left: 9.5%;
+  width: 86%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.heroPhoto img {
+  height: 100%;
+}
+
+.crescent {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (min-width: 980px) {
+  .heroGrid {
+    grid-template-columns: 1.08fr 0.92fr;
+  }
+}
+
+/* Services: two wide cards, then three */
+
+.services {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.service a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  text-decoration: none;
+  transition: box-shadow 0.4s var(--ease);
+}
+
+.servicePhoto {
+  overflow: hidden;
+}
+
+.servicePhoto img {
+  aspect-ratio: 16 / 9;
+  transition: transform 0.8s var(--ease);
+}
+
+.serviceBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.6rem;
+}
+
+.serviceBody p {
+  margin: 0.6rem 0 1.25rem;
+  color: var(--muted);
+}
+
+.serviceLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  color: var(--gold-ink);
+  font-weight: 650;
+}
+
+.serviceLink svg {
+  transition: transform 0.3s var(--ease);
+}
+
+@media (hover: hover) {
+  .service a:hover {
+    box-shadow: 0 16px 40px rgb(11 29 58 / 13%);
+  }
+
+  .service a:hover img {
+    transform: scale(1.04);
+  }
+
+  .service a:hover .serviceLink svg {
+    transform: translateX(4px);
+  }
+}
+
+@media (min-width: 640px) {
+  .services {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .service {
+    grid-column: span 3;
+  }
+
+  .service:last-child {
+    grid-column: span 6;
+  }
+}
+
+@media (min-width: 980px) {
+  .service:nth-child(n + 3) {
+    grid-column: span 2;
+  }
+}
+
+/* Why and who */
+
+.whyAndWho {
+  display: grid;
+  gap: 3rem;
+}
+
+.whyList {
+  margin: 2rem 0 2.25rem;
+}
+
+.who {
+  align-self: start;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  border-radius: var(--radius-lg);
+  background: var(--navy);
+  color: var(--on-navy);
+}
+
+.who h2 {
+  color: var(--white);
+  font-size: 1.75rem;
+}
+
+.who ul {
+  margin: 1.25rem 0 1.5rem;
+}
+
+.who li {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--navy-line);
+}
+
+.who a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--gold-light);
+  font-weight: 650;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 980px) {
+  .whyAndWho {
+    grid-template-columns: 1.5fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+}
+
+/* Brand promise */
+
+.promises {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.promises li {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--navy-line);
+}
+
+.power {
+  display: block;
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 8vw, 6rem);
+  line-height: 1;
+}
+
+.power sup {
+  position: relative;
+  top: -0.75em;
+  margin-left: 0.05em;
+  font-size: 0.45em;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+.promises h3 {
+  margin: 1rem 0 0.4rem;
+  font-size: 1.375rem;
+}
+
+@media (min-width: 760px) {
+  .promises {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

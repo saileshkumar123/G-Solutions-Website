@@ -1,0 +1,45 @@
+.panel {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.panel h3 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.panel h3:focus {
+  outline: none;
+}
+
+.attachment {
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius);
+  background: #f8f2e3;
+  overflow-wrap: anywhere;
+}
+
+.actions,
+.secondary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.secondary {
+  gap: 0.25rem 1.75rem;
+}
+
+.secondary button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gold-ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}

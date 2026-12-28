@@ -1,0 +1,56 @@
+.jumpLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.jumpLinks a {
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.jumpLinks a:hover {
+  border-color: var(--gold);
+  background: #f8f2e3;
+}
+
+.service {
+  display: grid;
+  gap: 1.75rem;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.service h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+}
+
+.service p {
+  margin-top: 0.9rem;
+  color: var(--muted);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+  color: var(--gold-ink);
+  font-weight: 650;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 900px) {
+  .service {
+    grid-template-columns: 1fr 1.35fr;
+    gap: 5rem;
+  }
+}

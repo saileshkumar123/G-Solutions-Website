@@ -1,0 +1,54 @@
+.departments {
+  border-top: 1px solid var(--line);
+}
+
+.department {
+  display: grid;
+  gap: 0.4rem 2.5rem;
+  padding-block: 1.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.short {
+  color: var(--gold-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  line-height: 1.15;
+}
+
+.department h2 {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.department p,
+.note {
+  color: var(--muted);
+}
+
+.future {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.future li {
+  padding: 0.65rem 1.15rem;
+  border: 1px dashed #a9b6c8;
+  border-radius: var(--radius);
+  color: var(--navy);
+  font-weight: 550;
+}
+
+.note {
+  margin-top: 1.75rem;
+}
+
+@media (min-width: 860px) {
+  .department {
+    grid-template-columns: 13rem 16rem 1fr;
+    align-items: baseline;
+  }
+}

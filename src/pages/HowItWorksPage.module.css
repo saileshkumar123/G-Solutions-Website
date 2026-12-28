@@ -1,0 +1,55 @@
+.timeline {
+  --marker: 3.25rem;
+  position: relative;
+  max-width: 46rem;
+}
+
+.steps {
+  display: grid;
+  gap: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.timeline::before,
+.progress {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  bottom: 2rem;
+  left: calc(var(--marker) / 2 - 1px);
+  width: 2px;
+  background: var(--line);
+}
+
+.progress {
+  background: var(--gold);
+  transform-origin: top;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--marker) 1fr;
+  gap: clamp(1.1rem, 3vw, 2rem);
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  width: var(--marker);
+  height: var(--marker);
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+
+.step h2 {
+  padding-top: 0.5rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+}
+
+.step p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}

@@ -1,0 +1,23 @@
+.panel {
+  display: grid;
+  gap: 1.25rem;
+  align-content: center;
+  min-height: 70vh;
+  padding-block: 4rem;
+}
+
+.panel h1 {
+  color: var(--navy);
+}
+
+.panel p {
+  max-width: 38rem;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+}

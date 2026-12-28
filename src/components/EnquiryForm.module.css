@@ -1,0 +1,67 @@
+.form {
+  display: grid;
+  gap: 1.5rem 1.25rem;
+}
+
+.form[hidden] {
+  display: none;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  align-content: start;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices legend {
+  margin-bottom: 0.45rem;
+  padding: 0;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.choices label,
+.consent {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+}
+
+.choices label {
+  cursor: pointer;
+}
+
+.form :is(input[type='radio'], input[type='checkbox']) {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--navy);
+}
+
+.consent a {
+  color: var(--gold-ink);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.error {
+  color: var(--error);
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 640px) {
+  .form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+}

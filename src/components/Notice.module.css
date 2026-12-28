@@ -1,0 +1,18 @@
+.notice {
+  display: flex;
+  gap: 1.1rem;
+  max-width: 54rem;
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  background: #f8f2e3;
+}
+
+.notice svg {
+  flex: none;
+  color: var(--gold-ink);
+}
+
+.notice p {
+  margin-top: 0.35rem;
+}

@@ -1,0 +1,28 @@
+.band {
+  padding-block: clamp(3.25rem, 6vw, 5rem);
+  background: #f3ead4;
+}
+
+.inner {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.inner p {
+  max-width: 38rem;
+  margin-top: 0.8rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+@media (min-width: 980px) {
+  .inner {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 3rem;
+  }
+}

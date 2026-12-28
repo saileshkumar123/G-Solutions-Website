@@ -1,0 +1,110 @@
+.footer {
+  background: var(--navy);
+  color: var(--on-navy);
+  font-size: 1rem;
+}
+
+.grid {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: clamp(3.5rem, 6vw, 5rem) 3rem;
+}
+
+.brand img {
+  margin-bottom: 1.25rem;
+  padding: 0.6rem;
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-sizing: content-box;
+}
+
+.brand strong {
+  display: block;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.tagline {
+  color: var(--gold-light);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.brand p {
+  margin-top: 1rem;
+}
+
+.footer h2 {
+  margin-bottom: 1.1rem;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  letter-spacing: 0;
+}
+
+.grid ul {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.footer a {
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.2s;
+}
+
+.footer a:hover {
+  color: var(--gold-light);
+}
+
+.social {
+  display: flex;
+  gap: 0.7rem;
+  margin-top: 1.4rem;
+}
+
+.social a {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--navy-line);
+  border-radius: 50%;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.social a:hover {
+  border-color: var(--gold-light);
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.8rem 2rem;
+  /* Bottom space keeps these links clear of the floating WhatsApp button. */
+  padding-block: 1.5rem 5.5rem;
+  border-top: 1px solid var(--navy-line);
+  font-size: 0.9375rem;
+}
+
+.legal ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: 1.3fr 1fr 1.3fr 1.2fr;
+  }
+}

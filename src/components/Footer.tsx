@@ -1,0 +1,87 @@
+import { Link } from 'react-router';
+import emblem from '../assets/emblem.webp';
+import { contact, mailtoUrl, whatsappUrl } from '../config/contact';
+import { companyNav, footerQuickLinks, legalNav, type NavItem } from '../data/navigation';
+import { services } from '../data/services';
+import { InstagramIcon, WhatsAppIcon } from './BrandIcons';
+import styles from './Footer.module.css';
+
+const LAUNCH_YEAR = 2027;
+const copyrightYear = Math.max(LAUNCH_YEAR, new Date().getFullYear());
+
+// Project support has no page of its own, so it links to its section on the services page.
+const serviceLinks: NavItem[] = services.map(({ slug, title, to }) => ({
+  label: title,
+  to: slug === 'academic-project-support' ? `/services#${slug}` : to,
+}));
+
+function LinkColumn({ title, links }: { title: string; links: NavItem[] }) {
+  return (
+    <nav aria-label={title}>
+      <h2>{title}</h2>
+      <ul>
+        {links.map(({ label, to }) => (
+          <li key={label}>
+            <Link to={to}>{label}</Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className={styles.footer}>
+      <div className={`container ${styles.grid}`}>
+        <div className={styles.brand}>
+          <img src={emblem} alt="" width={96} height={81} loading="lazy" />
+          <strong>{contact.company}</strong>
+          <span className={styles.tagline}>{contact.tagline}</span>
+          <p>
+            {contact.business}
+            <br />
+            {contact.motto}
+          </p>
+        </div>
+
+        <LinkColumn title="Quick Links" links={[...footerQuickLinks, ...companyNav]} />
+        <LinkColumn title="Our Services" links={serviceLinks} />
+
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li>
+              <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
+            </li>
+            <li>
+              <a href={mailtoUrl()}>{contact.email}</a>
+            </li>
+            <li>{contact.location}</li>
+          </ul>
+          <div className={styles.social}>
+            <a href={contact.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <InstagramIcon />
+            </a>
+            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+              <WhatsAppIcon />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div className={`container ${styles.legal}`}>
+        <p>
+          © {copyrightYear} {contact.company}. All Rights Reserved.
+        </p>
+        <ul>
+          {legalNav.map(({ label, to }) => (
+            <li key={to}>
+              <Link to={to}>{label}</Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </footer>
+  );
+}

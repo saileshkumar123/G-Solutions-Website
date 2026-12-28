@@ -1,0 +1,45 @@
+.text {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 44rem;
+}
+
+.text h2 {
+  margin-top: 1.25rem;
+  font-size: 1.625rem;
+}
+
+.text h2:first-child {
+  margin-top: 0;
+}
+
+.text ul,
+.text ol {
+  display: grid;
+  gap: 0.6rem;
+  padding-left: 1.4rem;
+}
+
+.text ul {
+  list-style: disc;
+}
+
+.text ol {
+  gap: 1rem;
+  list-style: decimal;
+}
+
+.text li {
+  padding-left: 0.4rem;
+}
+
+.text li::marker {
+  color: var(--gold-ink);
+  font-weight: 600;
+}
+
+.text a {
+  color: var(--gold-ink);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}

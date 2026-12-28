@@ -23,6 +23,13 @@
   color: var(--navy);
   font-weight: 600;
   line-height: 1.35;
+  transition: border-color 0.3s;
+}
+
+@media (hover: hover) {
+  .label:hover {
+    border-color: var(--gold);
+  }
 }
 
 @media (max-width: 560px) {

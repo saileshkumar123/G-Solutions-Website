@@ -5,6 +5,7 @@ import { companyNav, footerQuickLinks, legalNav, type NavItem } from '../data/na
 import { services } from '../data/services';
 import { InstagramIcon, WhatsAppIcon } from './BrandIcons';
 import styles from './Footer.module.css';
+import { Reveal } from './Reveal';
 
 const LAUNCH_YEAR = 2027;
 const copyrightYear = Math.max(LAUNCH_YEAR, new Date().getFullYear());
@@ -34,7 +35,7 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.grid}`}>
-        <div className={styles.brand}>
+        <Reveal className={styles.brand}>
           <img src={emblem} alt="" width={96} height={81} loading="lazy" />
           <strong>{contact.company}</strong>
           <span className={styles.tagline}>{contact.tagline}</span>
@@ -43,12 +44,16 @@ export function Footer() {
             <br />
             {contact.motto}
           </p>
-        </div>
+        </Reveal>
 
-        <LinkColumn title="Quick Links" links={[...footerQuickLinks, ...companyNav]} />
-        <LinkColumn title="Our Services" links={serviceLinks} />
+        <Reveal index={1}>
+          <LinkColumn title="Quick Links" links={[...footerQuickLinks, ...companyNav]} />
+        </Reveal>
+        <Reveal index={2}>
+          <LinkColumn title="Our Services" links={serviceLinks} />
+        </Reveal>
 
-        <div>
+        <Reveal index={3}>
           <h2>Contact</h2>
           <ul>
             <li>
@@ -67,7 +72,7 @@ export function Footer() {
               <WhatsAppIcon />
             </a>
           </div>
-        </div>
+        </Reveal>
       </div>
 
       <div className={`container ${styles.legal}`}>

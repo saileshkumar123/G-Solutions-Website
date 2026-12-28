@@ -1,5 +1,5 @@
 import { Menu, X } from 'lucide-react';
-import { AnimatePresence } from 'motion/react';
+import { AnimatePresence, useMotionValueEvent, useScroll, type Variants } from 'motion/react';
 import * as m from 'motion/react-m';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router';
@@ -7,14 +7,27 @@ import emblem from '../assets/emblem.webp';
 import { contact } from '../config/contact';
 import { companyNav, primaryNav } from '../data/navigation';
 import { cx } from '../lib/cx';
+import { duration, revealVariants, staggerChildren } from '../lib/motion';
 import { Button } from './Button';
 import styles from './Header.module.css';
+import { NavIndicator } from './NavIndicator';
+
+const menuItems = staggerChildren(0.035, 0.05);
+
+const menu: Variants = {
+  hidden: { opacity: 0, y: -12 },
+  visible: { opacity: 1, y: 0, transition: { duration: duration.fast } },
+};
 
 const linkClass = ({ isActive }: { isActive: boolean }) => cx(styles.link, isActive && styles.active);
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, 'change', (top) => setIsScrolled(top > 24));
   const closeMenu = () => setMenuOpen(false);
 
   useEffect(() => {
@@ -40,7 +53,7 @@ export function Header() {
   }, [menuOpen]);
 
   return (
-    <header className={styles.header}>
+    <header className={cx(styles.header, isScrolled && styles.scrolled)}>
       <div className={cx('container', styles.bar)}>
         <Link to="/" className={styles.brand} onClick={closeMenu} aria-label={`${contact.company} home`}>
           <img src={emblem} alt="" width={62} height={52} />
@@ -50,7 +63,7 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className={styles.desktopNav} aria-label="Main">
+        <nav ref={navRef} className={styles.desktopNav} aria-label="Main">
           {primaryNav.map(({ label, to }) => (
             <NavLink key={to} to={to} end={to === '/'} className={linkClass}>
               {label}
@@ -59,6 +72,7 @@ export function Header() {
           <Button to="/contact" variant="navy">
             Get a Free Consultation
           </Button>
+          <NavIndicator navRef={navRef} />
         </nav>
 
         <button
@@ -70,7 +84,8 @@ export function Header() {
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           onClick={() => setMenuOpen((open) => !open)}
         >
-          {menuOpen ? <X size={26} aria-hidden="true" /> : <Menu size={26} aria-hidden="true" />}
+          <Menu size={26} aria-hidden="true" />
+          <X size={26} aria-hidden="true" />
         </button>
       </div>
 
@@ -80,16 +95,20 @@ export function Header() {
             id="mobile-menu"
             aria-label="Main"
             className={styles.mobileNav}
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.22 }}
+            variants={menu}
+            initial="hidden"
+            animate="visible"
+            exit={{ opacity: 0, y: -12, transition: { duration: duration.fast } }}
           >
-            {[...primaryNav, ...companyNav].map(({ label, to }) => (
-              <NavLink key={to} to={to} end={to === '/'} className={linkClass} onClick={closeMenu}>
-                {label}
-              </NavLink>
-            ))}
+            <m.ul variants={menuItems}>
+              {[...primaryNav, ...companyNav].map(({ label, to }) => (
+                <m.li key={to} variants={revealVariants.slideLeft} transition={{ duration: 0.35 }}>
+                  <NavLink to={to} end={to === '/'} className={linkClass} onClick={closeMenu}>
+                    {label}
+                  </NavLink>
+                </m.li>
+              ))}
+            </m.ul>
           </m.nav>
         )}
       </AnimatePresence>

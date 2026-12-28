@@ -26,7 +26,7 @@ export default function ContactPage() {
 
       <Section>
         <div className={styles.grid}>
-          <Reveal className={styles.details}>
+          <Reveal variant="slideLeft" className={styles.details}>
             <h2>Contact Information</h2>
             <dl>
               <div>
@@ -87,7 +87,7 @@ export default function ContactPage() {
             </dl>
           </Reveal>
 
-          <Reveal index={1} className={styles.enquiry}>
+          <Reveal index={1} variant="slideRight" className={styles.enquiry}>
             <h2>Enquiry Form</h2>
             <EnquiryForm initialService={searchParams.get('service')} />
           </Reveal>

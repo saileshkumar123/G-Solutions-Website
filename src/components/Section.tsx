@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
 import { cx } from '../lib/cx';
+import { Backdrop } from './Backdrop';
 import { Reveal } from './Reveal';
 import styles from './Section.module.css';
+import { TextReveal } from './TextReveal';
 
 interface SectionProps {
   children: ReactNode;
@@ -12,6 +14,7 @@ interface SectionProps {
 export function Section({ children, tone = 'white', id }: SectionProps) {
   return (
     <section id={id} className={cx(styles.section, styles[tone])}>
+      {tone === 'navy' && <Backdrop />}
       <div className="container">{children}</div>
     </section>
   );
@@ -24,9 +27,13 @@ interface SectionHeadingProps {
 
 export function SectionHeading({ title, children }: SectionHeadingProps) {
   return (
-    <Reveal className={styles.heading}>
-      <h2>{title}</h2>
-      {children && <div className={styles.intro}>{children}</div>}
-    </Reveal>
+    <div className={styles.heading}>
+      <TextReveal as="h2" text={title} />
+      {children && (
+        <Reveal index={2} className={styles.intro}>
+          {children}
+        </Reveal>
+      )}
+    </div>
   );
 }

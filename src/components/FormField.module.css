@@ -9,6 +9,11 @@
   color: var(--navy);
   font-size: 1rem;
   font-weight: 600;
+  transition: color 0.2s;
+}
+
+.field:focus-within label {
+  color: var(--gold-ink);
 }
 
 .field label span {
@@ -23,7 +28,9 @@
   border: 1px solid #93a1b5;
   border-radius: var(--radius);
   background: var(--white);
-  transition: border-color 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.3s var(--ease);
 }
 
 .field textarea {
@@ -38,6 +45,7 @@
 .field :is(input, select, textarea):focus-visible {
   border-color: var(--navy);
   outline-offset: 0;
+  box-shadow: 0 8px 22px rgb(11 29 58 / 12%);
 }
 
 .field [aria-invalid='true'] {
@@ -56,6 +64,19 @@
 
 .error {
   color: var(--error);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .error {
+    animation: appear 0.3s var(--ease);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }
 
 @media (min-width: 640px) {

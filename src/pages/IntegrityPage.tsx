@@ -2,7 +2,6 @@ import { CheckList } from '../components/CheckList';
 import { CtaBand } from '../components/CtaBand';
 import { Notice } from '../components/Notice';
 import { PageHero } from '../components/PageHero';
-import { Reveal } from '../components/Reveal';
 import { Section, SectionHeading } from '../components/Section';
 import { usePageMeta } from '../hooks/usePageMeta';
 
@@ -36,9 +35,7 @@ export default function IntegrityPage() {
             responsibilities.
           </p>
         </SectionHeading>
-        <Reveal>
-          <CheckList items={notProvided} kind="excluded" />
-        </Reveal>
+        <CheckList items={notProvided} kind="excluded" />
         <Notice title="Your responsibility, our role">
           Students and researchers remain responsible for their own academic work, source verification, data
           accuracy and compliance with their institution’s rules. We aim to guide, educate, organize and improve

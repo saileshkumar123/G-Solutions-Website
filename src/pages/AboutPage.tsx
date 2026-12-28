@@ -64,7 +64,7 @@ export default function AboutPage() {
 
       <Section tone="paper">
         <div className={styles.purpose}>
-          <Reveal>
+          <Reveal variant="slideLeft">
             <h2>Our Vision</h2>
             <p className={styles.vision}>
               To become a recognized and trusted academic and research solutions brand in India, supporting
@@ -72,7 +72,7 @@ export default function AboutPage() {
               disciplines.
             </p>
           </Reveal>
-          <Reveal index={1}>
+          <Reveal index={1} variant="slideRight">
             <h2>Our Mission</h2>
             <div className={styles.mission}>
               <CheckList items={mission} />

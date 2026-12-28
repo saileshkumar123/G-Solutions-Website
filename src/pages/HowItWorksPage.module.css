@@ -1,7 +1,6 @@
 .timeline {
   --marker: 3.25rem;
   position: relative;
-  max-width: 46rem;
 }
 
 .steps {

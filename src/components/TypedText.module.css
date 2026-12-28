@@ -1,0 +1,13 @@
+.waiting {
+  opacity: 0;
+}
+
+/* Out of the text flow, so the caret never pushes the letters. */
+.typing::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 1.2em;
+  margin: 0.15em 0 0 2px;
+  background: var(--gold-light);
+}

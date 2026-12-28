@@ -11,7 +11,7 @@ export function WhatsAppFloat() {
       className={styles.float}
       aria-label="Chat with us on WhatsApp"
     >
-      <WhatsAppIcon size={28} />
+      <WhatsAppIcon size={32} color="currentColor" />
     </a>
   );
 }

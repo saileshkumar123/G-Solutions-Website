@@ -7,11 +7,31 @@
   padding: 1.75rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  transition: border-color 0.3s;
+  background: var(--white);
+  transition:
+    translate 0.4s var(--ease),
+    border-color 0.4s,
+    box-shadow 0.4s var(--ease);
 }
 
-.specialization:hover {
-  border-color: var(--gold);
+.specialization h3 {
+  transition: color 0.3s;
+}
+
+@media (hover: hover) {
+  .specialization:hover {
+    border-color: var(--gold);
+    box-shadow: 0 18px 40px rgb(11 29 58 / 12%);
+    translate: 0 -8px;
+  }
+
+  .specialization:hover h3 {
+    color: var(--gold-ink);
+  }
+
+  .areas li:hover {
+    border-color: var(--gold);
+  }
 }
 
 .specialization h3 {
@@ -26,7 +46,7 @@
 }
 
 .photoCell {
-  overflow: hidden;
+  composes: frame from '../components/Photo.module.css';
   border-radius: var(--radius-lg);
 }
 
@@ -63,6 +83,7 @@
   background: var(--white);
   color: var(--navy);
   font-weight: 550;
+  transition: border-color 0.3s;
 }
 
 @media (min-width: 640px) {

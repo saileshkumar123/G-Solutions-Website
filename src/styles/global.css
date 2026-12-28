@@ -13,12 +13,16 @@
   --white: #fff;
   --error: #b3261e;
 
-  --font-display: 'Playfair Display Variable', Georgia, serif;
-  --font-body: 'DM Sans Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-body: 'Hanken Grotesk Variable', system-ui, sans-serif;
 
   --radius: 6px;
   --radius-lg: 14px;
+  --whatsapp: #25d366;
+
   --header-height: 76px;
+  /* Side space for full-width sections; grows only on wide screens. */
+  --gutter: clamp(1.25rem, 5vw - 2.5rem, 4rem);
   --section-space: clamp(4rem, 8vw, 7rem);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -65,8 +69,8 @@ ol {
 h1,
 h2 {
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.16;
+  font-weight: 700;
+  line-height: 1.12;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
@@ -125,7 +129,7 @@ main:focus {
 }
 
 .container {
-  width: min(1200px, 100% - 2.5rem);
+  width: calc(100% - 2 * var(--gutter));
   margin-inline: auto;
 }
 

@@ -2,7 +2,6 @@ import { Button } from '../components/Button';
 import { CheckList } from '../components/CheckList';
 import { CtaBand } from '../components/CtaBand';
 import { PageHero } from '../components/PageHero';
-import { Reveal } from '../components/Reveal';
 import { Section, SectionHeading } from '../components/Section';
 import { Split } from '../components/Split';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -42,9 +41,7 @@ export default function EducationalPage() {
 
       <Section>
         <SectionHeading title="Learning Resources for Pharmacy Students" />
-        <Reveal>
-          <CheckList items={resources} columns={2} />
-        </Reveal>
+        <CheckList items={resources} columns={2} />
       </Section>
 
       <Section tone="paper">

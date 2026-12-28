@@ -21,20 +21,20 @@ export function CtaBand({
 }: CtaBandProps) {
   return (
     <section className={styles.band}>
-      <Reveal className={`container ${styles.inner}`}>
-        <div>
+      <div className={`container ${styles.inner}`}>
+        <Reveal variant="slideLeft">
           <h2>{title}</h2>
           <p>{text}</p>
-        </div>
-        <div className={styles.actions}>
+        </Reveal>
+        <Reveal variant="slideRight" index={1} className={styles.actions}>
           <Button to={service ? `/contact?service=${service}` : '/contact'} variant="navy">
             {label} <ArrowRight size={18} aria-hidden="true" />
           </Button>
           <Button href={whatsappUrl()} variant="outline">
             <WhatsAppIcon size={18} /> WhatsApp Us
           </Button>
-        </div>
-      </Reveal>
+        </Reveal>
+      </div>
     </section>
   );
 }

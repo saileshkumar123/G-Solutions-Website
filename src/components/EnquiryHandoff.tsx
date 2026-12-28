@@ -1,6 +1,8 @@
+import * as m from 'motion/react-m';
 import { useEffect, useRef, useState } from 'react';
 import { contact } from '../config/contact';
 import { type EnquiryValues, enquiryUrl, formatEnquiry } from '../lib/enquiry';
+import { duration, ease, revealVariants } from '../lib/motion';
 import { Button } from './Button';
 import styles from './EnquiryHandoff.module.css';
 
@@ -31,7 +33,13 @@ export function EnquiryHandoff({ values, onEdit }: EnquiryHandoffProps) {
   }
 
   return (
-    <div className={styles.panel}>
+    <m.div
+      className={styles.panel}
+      variants={revealVariants.fadeUp}
+      initial="hidden"
+      animate="visible"
+      transition={{ duration: duration.base, ease }}
+    >
       <h3 ref={headingRef} tabIndex={-1}>
         Press send in {app} to finish
       </h3>
@@ -61,6 +69,6 @@ export function EnquiryHandoff({ values, onEdit }: EnquiryHandoffProps) {
         </button>
       </div>
       <p role="status">{copyStatus}</p>
-    </div>
+    </m.div>
   );
 }

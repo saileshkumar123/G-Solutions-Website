@@ -60,7 +60,7 @@ export default function DepartmentsPage() {
       <Section>
         <ul className={styles.departments}>
           {departments.map(({ short, name, text }) => (
-            <Reveal as="li" key={short} className={styles.department}>
+            <Reveal as="li" key={short} variant="slideLeft" className={styles.department}>
               <span className={styles.short}>{short}</span>
               <h2>{name}</h2>
               <p>{text}</p>
@@ -73,12 +73,14 @@ export default function DepartmentsPage() {
         <SectionHeading title="Future Expansion">
           <p>We plan to extend our academic services to:</p>
         </SectionHeading>
-        <Reveal>
-          <ul className={styles.future}>
-            {futureDisciplines.map((discipline) => (
-              <li key={discipline}>{discipline}</li>
-            ))}
-          </ul>
+        <ul className={styles.future}>
+          {futureDisciplines.map((discipline, index) => (
+            <Reveal as="li" key={discipline} index={index} variant="scaleIn">
+              {discipline}
+            </Reveal>
+          ))}
+        </ul>
+        <Reveal index={3}>
           <p className={styles.note}>
             Service availability will be expanded according to qualified expertise and operational capacity.
           </p>

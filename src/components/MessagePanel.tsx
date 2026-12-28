@@ -7,7 +7,10 @@ interface MessagePanelProps {
   children: ReactNode;
 }
 
-/** Full-width message with actions, used for not-found and load-error states. */
+/**
+ * Full-width message with actions, used for not-found and load-error states. Its entrance is
+ * plain CSS because the error page renders outside LazyMotion, where Motion never runs.
+ */
 export function MessagePanel({ title, text, children }: MessagePanelProps) {
   return (
     <section className={`container ${styles.panel}`}>

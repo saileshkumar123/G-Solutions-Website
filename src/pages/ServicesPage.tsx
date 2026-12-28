@@ -35,16 +35,14 @@ export default function ServicesPage() {
 
         {services.map(({ slug, title, summary, linkLabel, to, items }) => (
           <article key={slug} id={slug} className={styles.service}>
-            <Reveal>
+            <Reveal variant="slideLeft">
               <h2>{title}</h2>
               <p>{summary}</p>
               <Link to={to} className={styles.more}>
                 {linkLabel} <ArrowRight size={18} aria-hidden="true" />
               </Link>
             </Reveal>
-            <Reveal index={1}>
-              <CheckList items={items} columns={2} />
-            </Reveal>
+            <CheckList items={items} columns={2} />
           </article>
         ))}
 

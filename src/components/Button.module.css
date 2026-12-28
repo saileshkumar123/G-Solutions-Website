@@ -1,4 +1,7 @@
 .button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -17,7 +20,7 @@
     background-color 0.25s,
     border-color 0.25s,
     color 0.25s,
-    transform 0.25s var(--ease);
+    scale 0.25s var(--ease);
 }
 
 .button svg {
@@ -25,8 +28,21 @@
   transition: transform 0.25s var(--ease);
 }
 
-.button:active {
-  transform: scale(0.98);
+/* Band of light that crosses the button on hover, behind its label. */
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 38%) 50%, transparent 70%);
+  transform: translateX(-101%);
+}
+
+.navy::before,
+.outline::before,
+.outlineLight::before,
+.whatsapp::before {
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 18%) 50%, transparent 70%);
 }
 
 .primary {
@@ -77,7 +93,21 @@
     background: #0b6338;
   }
 
-  .button:hover svg {
-    transform: translateX(3px);
+  .button:hover {
+    scale: 1.03;
   }
+
+  .button:hover::before {
+    transform: translateX(101%);
+    transition: transform 0.7s var(--ease);
+  }
+
+  /* Only arrows point somewhere, so only arrows move. */
+  .button:hover :global(.lucide-arrow-right) {
+    transform: translateX(4px);
+  }
+}
+
+.button:active {
+  scale: 0.97;
 }

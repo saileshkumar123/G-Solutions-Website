@@ -1,5 +1,4 @@
 .accordion {
-  max-width: 54rem;
   border-top: 1px solid var(--line);
 }
 
@@ -32,15 +31,27 @@
 .question svg {
   flex: none;
   color: var(--gold-ink);
-  transition: transform 0.35s var(--ease);
+  transition:
+    transform 0.35s var(--ease),
+    translate 0.3s var(--ease);
 }
 
 .question button[aria-expanded='true'] svg {
   transform: rotate(180deg);
 }
 
-.question button:hover {
+.question button:active {
   color: var(--gold-ink);
+}
+
+@media (hover: hover) {
+  .question button:hover {
+    color: var(--gold-ink);
+  }
+
+  .question button:hover svg {
+    translate: 0 3px;
+  }
 }
 
 .panel {
@@ -48,7 +59,6 @@
 }
 
 .panel p {
-  max-width: 44rem;
   padding-bottom: 1.5rem;
   color: var(--muted);
 }

@@ -54,7 +54,7 @@ export default function HowItWorksPage() {
           <m.div className={styles.progress} style={{ scaleY: scrollYProgress }} aria-hidden="true" />
           <ol className={styles.steps}>
             {steps.map(({ title, text }, index) => (
-              <Reveal as="li" key={title} className={styles.step}>
+              <Reveal as="li" key={title} variant="slideLeft" className={styles.step}>
                 <span className={styles.number}>{index + 1}</span>
                 <div>
                   <h2>{title}</h2>

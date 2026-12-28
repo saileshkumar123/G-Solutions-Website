@@ -144,9 +144,7 @@ export default function PharmacyProjectsPage() {
 
       <Section tone="paper">
         <SectionHeading title="B.Pharm Project Support" />
-        <Reveal>
-          <CheckList items={bpharmSupport} columns={2} />
-        </Reveal>
+        <CheckList items={bpharmSupport} columns={2} />
       </Section>
 
       <Section>
@@ -162,20 +160,22 @@ export default function PharmacyProjectsPage() {
               </ul>
             </Reveal>
           ))}
-          <Reveal as="li" index={2} className={styles.photoCell}>
-            <Photo name="pharmacognosy" sizes="(min-width: 980px) 380px, (min-width: 640px) 46vw, 92vw" />
+          <Reveal as="li" index={2} variant="scaleIn" className={styles.photoCell}>
+            <Photo name="pharmacognosy" sizes="(min-width: 980px) 31vw, (min-width: 640px) 46vw, 92vw" />
           </Reveal>
         </ul>
       </Section>
 
       <Section tone="paper">
         <div className={styles.levels}>
-          <Reveal>
+          <Reveal variant="slideLeft">
             <h2>M.Pharm Project Support</h2>
             <p>Specialized academic and research guidance for postgraduate students.</p>
             <ul className={styles.areas}>
-              {mpharmAreas.map((area) => (
-                <li key={area}>{area}</li>
+              {mpharmAreas.map((area, index) => (
+                <Reveal as="li" key={area} index={index} variant="scaleIn">
+                  {area}
+                </Reveal>
               ))}
             </ul>
             <p>
@@ -183,7 +183,7 @@ export default function PharmacyProjectsPage() {
               documentation, data presentation, thesis formatting and manuscript preparation assistance.
             </p>
           </Reveal>
-          <Reveal index={1}>
+          <Reveal index={1} variant="slideRight">
             <h2>Pharm.D Academic Support</h2>
             <div className={styles.levelList}>
               <CheckList items={pharmdSupport} />

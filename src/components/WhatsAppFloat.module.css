@@ -8,12 +8,10 @@
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  background: #0f7a45;
+  background: var(--whatsapp);
   color: var(--white);
   box-shadow: 0 6px 20px rgb(11 29 58 / 28%);
-  transition:
-    transform 0.3s var(--ease),
-    background-color 0.2s;
+  transition: scale 0.3s var(--ease);
 }
 
 .float:focus-visible {
@@ -22,7 +20,23 @@
 
 @media (hover: hover) {
   .float:hover {
-    background: #0b6338;
-    transform: scale(1.07);
+    scale: 1.07;
+  }
+}
+
+.float:active {
+  scale: 0.95;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .float {
+    animation: arrive 0.6s var(--ease) 1.2s backwards;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.6);
   }
 }

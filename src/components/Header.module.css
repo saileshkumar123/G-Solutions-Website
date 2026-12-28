@@ -4,6 +4,16 @@
   z-index: 20;
   background: var(--white);
   border-bottom: 1px solid var(--line);
+  transition: box-shadow 0.35s var(--ease);
+}
+
+/* The bar keeps its height, so nothing below it moves. */
+.scrolled {
+  box-shadow: 0 8px 28px rgb(11 29 58 / 11%);
+}
+
+.scrolled .brand {
+  transform: scale(0.9);
 }
 
 .bar {
@@ -19,6 +29,8 @@
   align-items: center;
   gap: 0.7rem;
   text-decoration: none;
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease);
 }
 
 .brand strong {
@@ -64,20 +76,37 @@
   cursor: pointer;
 }
 
+/* Both icons share one cell and swap with a quarter turn. */
+.toggle svg {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.25s,
+    transform 0.35s var(--ease);
+}
+
+.toggle[aria-expanded='false'] svg:last-child {
+  opacity: 0;
+  transform: rotate(-90deg);
+}
+
+.toggle[aria-expanded='true'] svg:first-child {
+  opacity: 0;
+  transform: rotate(90deg);
+}
+
 .mobileNav {
   position: absolute;
   top: 100%;
   right: 0;
   left: 0;
-  display: grid;
   height: calc(100dvh - var(--header-height));
   padding: 0.75rem 1.25rem 6rem;
-  overflow-y: auto;
-  align-content: start;
+  overflow: hidden auto;
   background: var(--white);
 }
 
 .mobileNav .link {
+  display: block;
   padding: 0.85rem 0;
   border-bottom: 1px solid var(--line);
   font-size: 1.125rem;
@@ -94,6 +123,7 @@
   }
 
   .desktopNav {
+    position: relative;
     display: flex;
     align-items: center;
     gap: clamp(1.1rem, 2vw, 1.9rem);
@@ -112,8 +142,23 @@
     transition: transform 0.35s var(--ease);
   }
 
-  .desktopNav .link:hover::after,
-  .desktopNav .active::after {
+  .desktopNav .link:hover::after {
     transform: scaleX(1);
+  }
+
+  .desktopNav .active::after {
+    display: none;
+  }
+
+  /* One pixel wide and scaled to the link's width, so only its transform animates. */
+  .indicator {
+    position: absolute;
+    top: calc(0.35rem - 2px);
+    left: 0;
+    width: 1px;
+    height: 2px;
+    background: var(--gold);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease);
   }
 }

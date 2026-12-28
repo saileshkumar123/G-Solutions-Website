@@ -14,12 +14,24 @@
   text-decoration: none;
   transition:
     background-color 0.2s,
-    border-color 0.2s;
+    border-color 0.2s,
+    translate 0.3s var(--ease);
 }
 
-.jumpLinks a:hover {
-  border-color: var(--gold);
+.jumpLinks a:active {
   background: #f8f2e3;
+}
+
+@media (hover: hover) {
+  .jumpLinks a:hover {
+    border-color: var(--gold);
+    background: #f8f2e3;
+    translate: 0 -2px;
+  }
+
+  .more:hover svg {
+    transform: translateX(6px);
+  }
 }
 
 .service {
@@ -46,6 +58,10 @@
   color: var(--gold-ink);
   font-weight: 650;
   text-underline-offset: 4px;
+}
+
+.more svg {
+  transition: transform 0.3s var(--ease);
 }
 
 @media (min-width: 900px) {

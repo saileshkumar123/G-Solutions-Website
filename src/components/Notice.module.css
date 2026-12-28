@@ -1,7 +1,6 @@
 .notice {
   display: flex;
   gap: 1.1rem;
-  max-width: 54rem;
   margin-top: clamp(2.25rem, 4vw, 3.25rem);
   padding: 1.5rem;
   border-radius: var(--radius-lg);

@@ -1,7 +1,6 @@
 .text {
   display: grid;
   gap: 1.25rem;
-  max-width: 44rem;
 }
 
 .text h2 {

@@ -10,13 +10,14 @@
   line-height: 1.5;
 }
 
-.list svg {
+.tick {
   flex: none;
+  align-self: start;
   margin-top: 0.22rem;
   color: var(--gold);
 }
 
-.excluded svg {
+.excluded .tick {
   color: var(--error);
 }
 

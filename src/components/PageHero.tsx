@@ -1,9 +1,13 @@
-import * as m from 'motion/react-m';
 import type { ReactNode } from 'react';
 import type { ImageName } from '../data/images';
 import { cx } from '../lib/cx';
-import { Photo } from './Photo';
+import { duration, ease, revealVariants } from '../lib/motion';
+import { Backdrop } from './Backdrop';
 import styles from './PageHero.module.css';
+import { Parallax } from './Parallax';
+import { Photo } from './Photo';
+import { Reveal } from './Reveal';
+import { TextReveal } from './TextReveal';
 
 interface PageHeroProps {
   title: string;
@@ -15,22 +19,32 @@ interface PageHeroProps {
 export function PageHero({ title, lead, image, children }: PageHeroProps) {
   return (
     <section className={cx(styles.hero, image && styles.withImage)}>
+      <Backdrop />
       <div className={cx('container', styles.inner)}>
         <div className={styles.copy}>
-          <h1>{title}</h1>
-          {lead && <p>{lead}</p>}
-          {children && <div className={styles.actions}>{children}</div>}
+          <TextReveal as="h1" text={title} />
+          {lead && (
+            <Reveal index={3}>
+              <p>{lead}</p>
+            </Reveal>
+          )}
+          {children && (
+            <Reveal index={5} className={styles.actions}>
+              {children}
+            </Reveal>
+          )}
         </div>
       </div>
       {image && (
-        <m.div
+        <Parallax
           className={styles.media}
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          variants={revealVariants.slideRight}
+          initial="hidden"
+          animate="visible"
+          transition={{ duration: duration.slow, ease }}
         >
           <Photo name={image} sizes="(min-width: 900px) 46vw, 100vw" priority />
-        </m.div>
+        </Parallax>
       )}
     </section>
   );

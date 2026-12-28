@@ -7,6 +7,9 @@
 }
 
 .navy {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background: var(--navy);
   color: var(--on-navy);
 }

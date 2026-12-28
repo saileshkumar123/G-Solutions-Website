@@ -4,6 +4,7 @@ import * as m from 'motion/react-m';
 import { useId, useState } from 'react';
 import type { Faq } from '../data/faqs';
 import styles from './Accordion.module.css';
+import { Reveal } from './Reveal';
 
 export function Accordion({ items }: { items: Faq[] }) {
   const baseId = useId();
@@ -16,7 +17,7 @@ export function Accordion({ items }: { items: Faq[] }) {
         const buttonId = `${baseId}-button-${index}`;
         const panelId = `${baseId}-panel-${index}`;
         return (
-          <div key={question} className={styles.item}>
+          <Reveal key={question} className={styles.item}>
             <h2 className={styles.question}>
               <button
                 type="button"
@@ -45,7 +46,7 @@ export function Accordion({ items }: { items: Faq[] }) {
                 </m.div>
               )}
             </AnimatePresence>
-          </div>
+          </Reveal>
         );
       })}
     </div>

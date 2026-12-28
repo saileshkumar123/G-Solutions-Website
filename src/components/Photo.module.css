@@ -5,3 +5,39 @@
   object-fit: cover;
   background: var(--line);
 }
+
+/* Clips a photo and gives it the shared hover: a slow zoom, a slight tilt and a navy-gold tint.
+   Other modules use it through `composes`. The zoom is large enough to hide the tilted corners. */
+.frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.frame img {
+  transition:
+    scale 0.9s var(--ease),
+    rotate 0.9s var(--ease);
+}
+
+.frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(20deg, rgb(11 29 58 / 48%), transparent 55%, rgb(224 189 107 / 26%));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s var(--ease);
+}
+
+@media (hover: hover) {
+  .frame:hover img,
+  a:hover > .frame img {
+    scale: 1.06;
+    rotate: 1deg;
+  }
+
+  .frame:hover::after,
+  a:hover > .frame::after {
+    opacity: 1;
+  }
+}

@@ -15,18 +15,8 @@
 }
 
 .media {
-  overflow: hidden;
+  composes: frame from './Photo.module.css';
   border-radius: var(--radius-lg);
-}
-
-.media img {
-  transition: transform 0.9s var(--ease);
-}
-
-@media (hover: hover) {
-  .media:hover img {
-    transform: scale(1.03);
-  }
 }
 
 @media (min-width: 900px) {

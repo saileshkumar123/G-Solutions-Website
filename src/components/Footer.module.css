@@ -54,8 +54,25 @@
   transition: color 0.2s;
 }
 
+.grid ul a {
+  display: inline-block;
+  transition:
+    color 0.2s,
+    translate 0.3s var(--ease);
+}
+
 .footer a:hover {
   color: var(--gold-light);
+}
+
+@media (hover: hover) {
+  .grid ul a:hover {
+    translate: 4px 0;
+  }
+
+  .social a:hover {
+    translate: 0 -3px;
+  }
 }
 
 .social {
@@ -73,7 +90,8 @@
   border-radius: 50%;
   transition:
     color 0.2s,
-    border-color 0.2s;
+    border-color 0.2s,
+    translate 0.3s var(--ease);
 }
 
 .social a:hover {

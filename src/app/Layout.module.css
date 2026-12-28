@@ -1,5 +1,7 @@
 .main {
   min-height: 100vh;
+  /* Content sliding in from the side must not make the page scroll sideways. */
+  overflow-x: clip;
 }
 
 .skipLink {

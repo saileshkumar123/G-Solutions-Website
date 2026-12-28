@@ -1,0 +1,266 @@
+/* Stand-ins sized to match the web fonts, so lines break in the same places and the hero does
+   not jump when the web fonts arrive. */
+@font-face {
+  font-family: 'Hero Heading Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 700;
+  size-adjust: 91.1%;
+}
+
+@font-face {
+  font-family: 'Hero Body Fallback';
+  src: local('Arial'), local('ArialMT'), local('Roboto'), local('Roboto-Regular');
+  size-adjust: 101.1%;
+}
+
+.hero {
+  --font-display: 'Bricolage Grotesque Variable', 'Hero Heading Fallback', system-ui, sans-serif;
+  font-family: 'Hanken Grotesk Variable', 'Hero Body Fallback', system-ui, sans-serif;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--navy);
+  color: var(--on-navy);
+  /* Vertical scrolling stays with the browser; sideways swipes change the slide. */
+  touch-action: pan-y pinch-zoom;
+}
+
+.grid {
+  display: grid;
+  gap: 1.75rem;
+  align-items: center;
+  padding-block: 1.75rem 2.25rem;
+}
+
+.copy {
+  min-width: 0;
+}
+
+.motto {
+  color: var(--white);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+/* Slides */
+
+.stack {
+  display: grid;
+  margin-top: 0.9rem;
+}
+
+.slide {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.title {
+  color: var(--white);
+  font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+  line-height: 1.12;
+}
+
+.accent {
+  color: var(--gold-light);
+}
+
+.word {
+  display: inline-block;
+  transform-origin: 0 100%;
+}
+
+.text {
+  max-width: 35rem;
+  margin-top: 1.1rem;
+  font-size: 1.125rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  width: fit-content;
+  margin-top: 1.75rem;
+}
+
+/* On phones the floating WhatsApp button is already on screen. */
+.whatsapp {
+  display: none;
+}
+
+/* Controls */
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+
+.control {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #6d7f9d;
+  border-radius: 50%;
+  background: none;
+  color: var(--white);
+  cursor: pointer;
+  transition:
+    color 0.25s,
+    border-color 0.25s,
+    scale 0.25s var(--ease);
+}
+
+.control:focus-visible {
+  border-radius: 50%;
+}
+
+.control:active {
+  scale: 0.94;
+}
+
+.arrow {
+  display: none;
+}
+
+.dots {
+  display: flex;
+}
+
+/* The button is larger than the line it shows, so it is easy to tap. */
+.dot {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  padding: 0 5px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.track {
+  display: block;
+  width: 20px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #6d7f9d;
+  transition: background-color 0.25s;
+}
+
+.dot[aria-current='true'] .track {
+  width: 44px;
+  background: var(--navy-line);
+}
+
+.progress {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--gold-light);
+  transform-origin: left;
+  animation: fill linear both;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (hover: hover) {
+  .control:hover {
+    border-color: var(--gold-light);
+    color: var(--gold-light);
+  }
+
+  .dot:not([aria-current='true']):hover .track {
+    background: var(--gold-light);
+  }
+}
+
+/* Photo */
+
+.visual {
+  position: relative;
+  /* Above the text on phones, so the changing photo is on the first screen. */
+  order: -1;
+  width: min(66%, 17rem);
+  margin-inline: auto;
+  aspect-ratio: 512 / 500;
+}
+
+.photos {
+  position: absolute;
+  top: 4%;
+  left: 9.5%;
+  width: 86%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+}
+
+.photo img {
+  height: 100%;
+  transition: scale 0.9s var(--ease);
+}
+
+.crescent {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (hover: hover) {
+  .visual:hover .photo img {
+    scale: 1.05;
+  }
+}
+
+@media (min-width: 480px) {
+  .arrow {
+    display: grid;
+  }
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2rem;
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+
+  .visual {
+    order: 0;
+    width: min(100%, 33rem);
+  }
+
+  .whatsapp {
+    display: contents;
+  }
+
+  .motto {
+    font-size: 1.1875rem;
+  }
+
+  .actions,
+  .controls {
+    margin-top: 2.1rem;
+  }
+}
+
+@media (min-width: 980px) {
+  .grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3rem;
+  }
+}

@@ -4,7 +4,6 @@ import { CtaBand } from '../components/CtaBand';
 import { FeatureGrid } from '../components/FeatureGrid';
 import { Notice } from '../components/Notice';
 import { PageHero } from '../components/PageHero';
-import { Reveal } from '../components/Reveal';
 import { Section, SectionHeading } from '../components/Section';
 import { Split } from '../components/Split';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -86,9 +85,7 @@ export default function ScientificPage() {
 
       <Section>
         <SectionHeading title="Quality and Accuracy" />
-        <Reveal>
-          <CheckList items={qualityChecks} />
-        </Reveal>
+        <CheckList items={qualityChecks} />
         <Notice title="Laboratory testing">
           Laboratory testing and experimental services are offered only through appropriately qualified and
           verified laboratory partners, where available and agreed in advance.

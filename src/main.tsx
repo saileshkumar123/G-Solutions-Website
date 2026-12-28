@@ -1,5 +1,5 @@
-import '@fontsource-variable/dm-sans';
-import '@fontsource-variable/playfair-display';
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/hanken-grotesk';
 import './styles/global.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';

@@ -16,9 +16,11 @@ interface SplitProps {
 export function Split({ image, children, imageFirst = false }: SplitProps) {
   return (
     <div className={cx(styles.split, imageFirst && styles.imageFirst)}>
-      <Reveal className={styles.content}>{children}</Reveal>
-      <Reveal className={styles.media} index={1}>
-        <Photo name={image} sizes="(min-width: 900px) 560px, 92vw" />
+      <Reveal className={styles.content} variant={imageFirst ? 'slideRight' : 'slideLeft'}>
+        {children}
+      </Reveal>
+      <Reveal className={styles.media} index={1} variant="scaleIn">
+        <Photo name={image} sizes="(min-width: 900px) 46vw, 92vw" />
       </Reveal>
     </div>
   );

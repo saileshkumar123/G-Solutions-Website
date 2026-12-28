@@ -1,73 +1,3 @@
-/* Hero */
-
-.hero {
-  overflow: hidden;
-  background: var(--navy);
-  color: var(--on-navy);
-}
-
-.heroGrid {
-  display: grid;
-  gap: 3rem;
-  align-items: center;
-  padding-block: clamp(3rem, 6vw, 5rem);
-}
-
-.hero h1 {
-  color: var(--white);
-}
-
-.hero h1 span {
-  color: var(--gold-light);
-}
-
-.hero p {
-  max-width: 35rem;
-  margin-top: 1.25rem;
-  font-size: 1.125rem;
-}
-
-.heroActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-  margin-top: 2.25rem;
-}
-
-.heroVisual {
-  position: relative;
-  width: min(100%, 33rem);
-  margin-inline: auto;
-  aspect-ratio: 512 / 500;
-}
-
-.heroPhoto {
-  position: absolute;
-  top: 4%;
-  left: 9.5%;
-  width: 86%;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 50%;
-}
-
-.heroPhoto img {
-  height: 100%;
-}
-
-.crescent {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-@media (min-width: 980px) {
-  .heroGrid {
-    grid-template-columns: 1.08fr 0.92fr;
-  }
-}
-
 /* Services: two wide cards, then three */
 
 .services {
@@ -80,19 +10,27 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
+  border: 1px solid transparent;
   border-radius: var(--radius-lg);
   background: var(--white);
   text-decoration: none;
-  transition: box-shadow 0.4s var(--ease);
+  transition:
+    translate 0.4s var(--ease),
+    border-color 0.4s,
+    box-shadow 0.4s var(--ease);
+}
+
+.service a:active {
+  translate: 0 -2px;
+  border-color: var(--gold);
 }
 
 .servicePhoto {
-  overflow: hidden;
+  composes: frame from '../components/Photo.module.css';
 }
 
 .servicePhoto img {
   aspect-ratio: 16 / 9;
-  transition: transform 0.8s var(--ease);
 }
 
 .serviceBody {
@@ -122,15 +60,13 @@
 
 @media (hover: hover) {
   .service a:hover {
-    box-shadow: 0 16px 40px rgb(11 29 58 / 13%);
-  }
-
-  .service a:hover img {
-    transform: scale(1.04);
+    border-color: var(--gold);
+    box-shadow: 0 20px 44px rgb(11 29 58 / 15%);
+    translate: 0 -8px;
   }
 
   .service a:hover .serviceLink svg {
-    transform: translateX(4px);
+    transform: translateX(6px);
   }
 }
 
@@ -169,8 +105,13 @@
   align-self: start;
   padding: clamp(1.75rem, 4vw, 2.75rem);
   border-radius: var(--radius-lg);
+  border: 1px solid var(--navy-line);
   background: var(--navy);
   color: var(--on-navy);
+  transition:
+    translate 0.4s var(--ease),
+    border-color 0.4s,
+    box-shadow 0.4s var(--ease);
 }
 
 .who h2 {
@@ -194,6 +135,30 @@
   color: var(--gold-light);
   font-weight: 650;
   text-underline-offset: 4px;
+}
+
+.who li {
+  transition: color 0.25s;
+}
+
+.who a svg {
+  transition: transform 0.3s var(--ease);
+}
+
+@media (hover: hover) {
+  .who:hover {
+    border-color: var(--gold);
+    box-shadow: 0 20px 44px rgb(11 29 58 / 22%);
+    translate: 0 -6px;
+  }
+
+  .who li:hover {
+    color: var(--gold-light);
+  }
+
+  .who a:hover svg {
+    transform: translateX(6px);
+  }
 }
 
 @media (min-width: 980px) {
@@ -222,6 +187,13 @@
   font-family: var(--font-display);
   font-size: clamp(4rem, 8vw, 6rem);
   line-height: 1;
+  transition: translate 0.4s var(--ease);
+}
+
+@media (hover: hover) {
+  .promises li:hover .power {
+    translate: 0 -6px;
+  }
 }
 
 .power sup {

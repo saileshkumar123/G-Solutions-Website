@@ -52,6 +52,7 @@ export default function DepartmentsPage() {
   return (
     <>
       <PageHero
+        eyebrow="Departments We Serve"
         title="Academic Support Across Pharmacy & Healthcare"
         lead="Our initial focus is Pharmacy and Healthcare education."
         image="departments"

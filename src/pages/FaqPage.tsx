@@ -14,10 +14,11 @@ export default function FaqPage() {
   return (
     <>
       <PageHero
+        eyebrow="FAQ"
         title="Frequently Asked Questions"
         lead="What we provide, how pricing and timelines work, and what we do not guarantee."
       />
-      <Section>
+      <Section tone="paper">
         <Accordion items={faqs} />
       </Section>
       <CtaBand

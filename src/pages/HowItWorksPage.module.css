@@ -1,18 +1,20 @@
 .timeline {
-  --marker: 3.25rem;
+  --marker: 3.1rem;
   position: relative;
+  max-width: 54rem;
+  margin-inline: auto;
 }
 
 .steps {
   display: grid;
-  gap: clamp(2.25rem, 5vw, 3.5rem);
+  gap: clamp(1.35rem, 3vw, 2rem);
 }
 
 .timeline::before,
 .progress {
   content: '';
   position: absolute;
-  top: 0.5rem;
+  top: 1.5rem;
   bottom: 2rem;
   left: calc(var(--marker) / 2 - 1px);
   width: 2px;
@@ -28,7 +30,8 @@
   position: relative;
   display: grid;
   grid-template-columns: var(--marker) 1fr;
-  gap: clamp(1.1rem, 3vw, 2rem);
+  align-items: start;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
 }
 
 .number {
@@ -36,19 +39,51 @@
   place-items: center;
   width: var(--marker);
   height: var(--marker);
+  margin-top: 0.75rem;
+  border: 3px solid var(--paper);
   border-radius: 50%;
   background: var(--navy);
   color: var(--gold-light);
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-xs);
 }
 
-.step h2 {
-  padding-top: 0.5rem;
-  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+.card {
+  padding: 1.35rem 1.55rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-xs);
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s var(--ease);
 }
 
-.step p {
-  margin-top: 0.5rem;
+@media (hover: hover) {
+  .step:hover .card {
+    border-color: var(--gold);
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+.stepLabel {
+  display: inline-block;
+  margin-bottom: 0.25rem;
+  color: var(--gold-ink);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.card h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+}
+
+.card p {
+  margin-top: 0.4rem;
   color: var(--muted);
 }

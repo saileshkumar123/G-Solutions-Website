@@ -4,11 +4,11 @@ import { Fragment } from 'react';
 import { ease, revealViewport, staggerChildren } from '../lib/motion';
 import styles from './TextReveal.module.css';
 
-const line = staggerChildren(0.04);
+const line = staggerChildren(0.025);
 
 const word: Variants = {
-  hidden: { opacity: 0, y: '0.55em', rotate: 3 },
-  visible: { opacity: 1, y: 0, rotate: 0, transition: { duration: 0.55, ease } },
+  hidden: { opacity: 0, y: '0.45em', rotate: 2 },
+  visible: { opacity: 1, y: 0, rotate: 0, transition: { duration: 0.42, ease } },
 };
 
 interface TextRevealProps {

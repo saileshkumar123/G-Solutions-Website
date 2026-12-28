@@ -66,6 +66,7 @@ export default function WhyChooseUsPage() {
   return (
     <>
       <PageHero
+        eyebrow="Why Choose Us"
         title="Your Academic Support Partner"
         lead="Guidance shaped around your requirement, with clear scope and responsible academic practice."
         image="why-choose-us"

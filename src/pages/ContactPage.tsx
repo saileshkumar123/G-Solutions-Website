@@ -19,12 +19,13 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
+        eyebrow="Contact Us"
         title="Let’s Discuss Your Academic Requirements"
         lead="Have a project idea, research requirement or documentation need? Our team is ready to understand your requirements and guide you towards the appropriate service."
         image="contact"
       />
 
-      <Section>
+      <Section tone="paper">
         <div className={styles.grid}>
           <Reveal variant="slideLeft" className={styles.details}>
             <h2>Contact Information</h2>
@@ -88,8 +89,14 @@ export default function ContactPage() {
           </Reveal>
 
           <Reveal index={1} variant="slideRight" className={styles.enquiry}>
-            <h2>Enquiry Form</h2>
-            <EnquiryForm initialService={searchParams.get('service')} />
+            <div className={styles.enquiryCard}>
+              <h2>Enquiry Form</h2>
+              <p className={styles.enquiryIntro}>
+                Fill in your details below and choose WhatsApp or email to send your requirement directly to our
+                team.
+              </p>
+              <EnquiryForm initialService={searchParams.get('service')} />
+            </div>
           </Reveal>
         </div>
       </Section>

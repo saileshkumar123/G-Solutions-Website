@@ -32,6 +32,7 @@ export default function EducationalPage() {
   return (
     <>
       <PageHero
+        eyebrow="Educational Resources"
         title="Learn with Better Resources. Prepare with Confidence."
         lead="We support pharmacy students through professionally organized educational resources and presentation services."
         image="educational-resources"

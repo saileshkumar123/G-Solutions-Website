@@ -92,7 +92,10 @@ export function HomeHero() {
       <Backdrop />
       <div className={cx('container', styles.grid)}>
         <div className={styles.copy}>
-          <TypedText text={contact.motto} className={styles.motto} />
+          <div className={styles.mottoBadge}>
+            <span className={styles.mottoDot} aria-hidden="true" />
+            <TypedText text={contact.motto} className={styles.motto} />
+          </div>
 
           {/* All slides share one grid cell, so the tallest sets the height and nothing below moves. */}
           <div

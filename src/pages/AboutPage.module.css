@@ -1,22 +1,90 @@
 .purpose {
   display: grid;
-  gap: 3rem;
+  gap: 2rem;
+}
+
+.purposeCard {
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-xs);
+}
+
+.cardTag {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--paper-warm);
+  color: var(--gold-ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.purposeCard h2 {
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
 }
 
 .vision {
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--gold);
   color: var(--navy);
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
-  line-height: 1.5;
+  font-size: clamp(1.125rem, 1.8vw, 1.35rem);
+  line-height: 1.55;
 }
 
 .mission {
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.philosophy {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.pillars {
+  display: grid;
+  gap: 1rem;
+}
+
+.pillar {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--navy-line);
+  border-radius: var(--radius-lg);
+  background: rgb(255 255 255 / 4%);
+}
+
+.pillarPower {
+  flex: none;
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.pillar p {
+  margin-top: 0.2rem;
+  color: var(--on-navy);
+  font-size: 0.95rem;
 }
 
 @media (min-width: 900px) {
   .purpose {
     grid-template-columns: 1fr 1fr;
-    gap: 5rem;
+    gap: 2.5rem;
+  }
+
+  .philosophy {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
   }
 }

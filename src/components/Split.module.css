@@ -17,6 +17,7 @@
 .media {
   composes: frame from './Photo.module.css';
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
 }
 
 @media (min-width: 900px) {

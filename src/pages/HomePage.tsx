@@ -73,7 +73,12 @@ export function HomePage() {
       </Section>
 
       <Section tone="paper">
-        <SectionHeading title="Our Core Services" />
+        <SectionHeading title="Our Core Services">
+          <p>
+            Organized guidance, scientific documentation, educational resources and printing tailored for students
+            and researchers.
+          </p>
+        </SectionHeading>
         <ul className={styles.services}>
           {services.map(({ slug, title, summary, linkLabel, to, image }, index) => (
             <Reveal as="li" key={slug} index={index % 3} className={styles.service}>
@@ -82,6 +87,7 @@ export function HomePage() {
                   <Photo name={image} sizes="(min-width: 640px) 47vw, 92vw" />
                 </div>
                 <div className={styles.serviceBody}>
+                  <span className={styles.serviceIndex}>{String(index + 1).padStart(2, '0')}</span>
                   <h3>{title}</h3>
                   <p>{summary}</p>
                   <span className={styles.serviceLink}>

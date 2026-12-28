@@ -1,12 +1,16 @@
 .panel {
   display: grid;
-  gap: 1.1rem;
+  gap: 1.15rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
 }
 
 .panel h3 {
   font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 600;
+  font-size: 1.65rem;
+  font-weight: 650;
   line-height: 1.25;
 }
 
@@ -16,9 +20,10 @@
 
 .attachment {
   padding: 0.9rem 1.1rem;
+  border: 1px solid rgb(189 145 53 / 30%);
   border-radius: var(--radius);
-  background: #f8f2e3;
-  overflow-wrap: anywhere;
+  background: var(--paper-warm);
+  overflow-wrap: break-word;
 }
 
 .actions,

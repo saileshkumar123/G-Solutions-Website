@@ -1,19 +1,26 @@
 .grid {
   display: grid;
-  gap: 3rem;
+  gap: 2.25rem;
 }
 
 .grid h2 {
-  margin-bottom: 1.5rem;
-  font-size: clamp(1.6rem, 2.6vw, 2rem);
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
 }
 
 .details {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
   align-self: start;
   padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--navy-line);
   border-radius: var(--radius-lg);
-  background: var(--navy);
+  background:
+    radial-gradient(circle at top right, rgb(224 189 107 / 14%), transparent 55%),
+    linear-gradient(160deg, var(--navy) 0%, #091832 100%);
   color: var(--on-navy);
+  box-shadow: var(--shadow-md);
 }
 
 .details h2 {
@@ -21,39 +28,76 @@
 }
 
 .details dl > div {
-  padding: 1rem 0;
+  padding: 0.95rem 0;
   border-top: 1px solid var(--navy-line);
 }
 
 .details dt {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.65rem;
   color: var(--gold-light);
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .details dd {
   display: grid;
-  gap: 0.2rem;
-  margin-top: 0.25rem;
-  padding-left: calc(20px + 0.7rem);
+  gap: 0.25rem;
+  min-width: 0;
+  margin-top: 0.35rem;
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 480px) {
+  .details dd {
+    padding-left: calc(20px + 0.65rem);
+    font-size: 1rem;
+  }
 }
 
 .details a {
   justify-self: start;
   color: var(--white);
+  text-decoration-color: rgb(224 189 107 / 45%);
   text-underline-offset: 4px;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
+  transition: color 0.2s;
+}
+
+.details a:hover {
+  color: var(--gold-light);
 }
 
 .enquiry {
   min-width: 0;
 }
 
+.enquiryCard {
+  padding: clamp(1.35rem, 3.5vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.enquiryCard h2 {
+  margin-bottom: 0.4rem;
+}
+
+.enquiryIntro {
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+  font-size: 0.975rem;
+}
+
 @media (min-width: 980px) {
   .grid {
-    grid-template-columns: 1fr 1.6fr;
-    gap: 4.5rem;
+    grid-template-columns: 1fr 1.45fr;
+    gap: 2.75rem;
+    align-items: start;
   }
 }

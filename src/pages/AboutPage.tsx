@@ -1,3 +1,4 @@
+import { BookOpen, HeartHandshake, Scale, ShieldCheck, Sparkles, TrendingUp } from 'lucide-react';
 import { CheckList } from '../components/CheckList';
 import { CtaBand } from '../components/CtaBand';
 import { FeatureGrid } from '../components/FeatureGrid';
@@ -17,18 +18,42 @@ const mission = [
 ];
 
 const values = [
-  { title: 'Integrity', text: 'We maintain honesty and ethical responsibility in every service.' },
-  { title: 'Quality', text: 'We focus on accuracy, presentation and continuous improvement.' },
-  { title: 'Knowledge', text: 'We encourage learning, research and scientific understanding.' },
-  { title: 'Transparency', text: 'We maintain clear pricing, timelines and service commitments.' },
   {
+    icon: ShieldCheck,
+    title: 'Integrity',
+    text: 'We maintain honesty and ethical responsibility in every service.',
+  },
+  {
+    icon: Sparkles,
+    title: 'Quality',
+    text: 'We focus on accuracy, presentation and continuous improvement.',
+  },
+  {
+    icon: BookOpen,
+    title: 'Knowledge',
+    text: 'We encourage learning, research and scientific understanding.',
+  },
+  {
+    icon: Scale,
+    title: 'Transparency',
+    text: 'We maintain clear pricing, timelines and service commitments.',
+  },
+  {
+    icon: HeartHandshake,
     title: 'Customer Commitment',
     text: 'We understand individual requirements and provide suitable support.',
   },
   {
+    icon: TrendingUp,
     title: 'Growth',
     text: 'We believe education and research create opportunities for personal and professional development.',
   },
+];
+
+const pillars = [
+  { power: 'G¹', title: 'Guide', text: 'Starting with the right academic direction.' },
+  { power: 'G²', title: 'Growth', text: 'Developing through continuous learning and skill.' },
+  { power: 'G³', title: 'Goal', text: 'Progressing towards a meaningful academic outcome.' },
 ];
 
 export default function AboutPage() {
@@ -40,6 +65,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        eyebrow="About Us"
         title="A Company Built Around Knowledge, Research and Growth"
         lead="G³ SOLUTIONS supports students, researchers and educational professionals through organized academic guidance and professional documentation services."
         image="about"
@@ -64,16 +90,18 @@ export default function AboutPage() {
 
       <Section tone="paper">
         <div className={styles.purpose}>
-          <Reveal variant="slideLeft">
-            <h2>Our Vision</h2>
+          <Reveal variant="slideLeft" className={styles.purposeCard}>
+            <span className={styles.cardTag}>Our Vision</span>
+            <h2>Direction &amp; Purpose</h2>
             <p className={styles.vision}>
               To become a recognized and trusted academic and research solutions brand in India, supporting
               educational excellence, scientific learning and research development across multiple academic
               disciplines.
             </p>
           </Reveal>
-          <Reveal index={1} variant="slideRight">
-            <h2>Our Mission</h2>
+          <Reveal index={1} variant="slideRight" className={styles.purposeCard}>
+            <span className={styles.cardTag}>Our Mission</span>
+            <h2>What Drives Us</h2>
             <div className={styles.mission}>
               <CheckList items={mission} />
             </div>
@@ -87,15 +115,29 @@ export default function AboutPage() {
       </Section>
 
       <Section tone="navy">
-        <SectionHeading title="Our Philosophy">
-          <p>
-            GUIDE – GROWTH – GOAL is more than our company name. It represents the principles behind our services.
-          </p>
-          <p>
-            We believe every academic journey begins with the right guidance, develops through continuous growth
-            and progresses towards a meaningful goal.
-          </p>
-        </SectionHeading>
+        <div className={styles.philosophy}>
+          <SectionHeading title="Our Philosophy">
+            <p>
+              GUIDE – GROWTH – GOAL is more than our company name. It represents the principles behind our
+              services.
+            </p>
+            <p>
+              We believe every academic journey begins with the right guidance, develops through continuous growth
+              and progresses towards a meaningful goal.
+            </p>
+          </SectionHeading>
+          <ul className={styles.pillars}>
+            {pillars.map(({ power, title, text }, index) => (
+              <Reveal as="li" key={title} index={index} variant="scaleIn" className={styles.pillar}>
+                <span className={styles.pillarPower}>{power}</span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
       </Section>
 
       <CtaBand />

@@ -1,6 +1,7 @@
 .form {
   display: grid;
-  gap: 1.5rem 1.25rem;
+  gap: 1.1rem;
+  font-size: 1rem;
 }
 
 .form[hidden] {
@@ -8,9 +9,8 @@
 }
 
 .choices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.75rem;
+  display: grid;
+  gap: 0.45rem;
   align-content: start;
   min-width: 0;
   margin: 0;
@@ -19,28 +19,81 @@
 }
 
 .choices legend {
-  margin-bottom: 0.45rem;
   padding: 0;
   color: var(--navy);
+  font-size: 0.9375rem;
   font-weight: 600;
 }
 
-.choices label,
+.choiceRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.choiceTile {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.45rem 1rem;
+  border: 1px solid #b8c3d3;
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 550;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.choiceTile:hover {
+  border-color: var(--navy);
+}
+
+.choiceActive {
+  border-color: var(--gold);
+  background: var(--paper-warm);
+  color: var(--navy);
+  font-weight: 650;
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+
 .consent {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
   min-height: 44px;
 }
 
-.choices label {
+.fileWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.clearFile {
+  flex: none;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--navy);
+  font-size: 0.875rem;
+  font-weight: 600;
   cursor: pointer;
+}
+
+.clearFile:hover {
+  border-color: var(--navy);
 }
 
 .form :is(input[type='radio'], input[type='checkbox']) {
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   margin: 0;
   accent-color: var(--navy);
 }
@@ -59,6 +112,7 @@
 @media (min-width: 640px) {
   .form {
     grid-template-columns: 1fr 1fr;
+    font-size: 0.95rem;
   }
 
   .wide {

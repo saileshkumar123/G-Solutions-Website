@@ -42,6 +42,7 @@ export default function PrintingPage() {
   return (
     <>
       <PageHero
+        eyebrow="Printing & Documentation"
         title="From Digital Documents to Professional Printed Reports"
         lead="We provide academic printing and documentation services for students, researchers and educational institutions."
         image="printing"

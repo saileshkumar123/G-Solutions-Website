@@ -1,6 +1,7 @@
-import { useId } from 'react';
+import { useId, useRef } from 'react';
 import { Link } from 'react-router';
 import { useEnquiryForm } from '../hooks/useEnquiryForm';
+import { cx } from '../lib/cx';
 import { DESCRIPTION_LIMIT, qualificationOptions, serviceOptions, today } from '../lib/enquiry';
 import { Button } from './Button';
 import styles from './EnquiryForm.module.css';
@@ -10,6 +11,7 @@ import { FormField } from './FormField';
 export function EnquiryForm({ initialService }: { initialService: string | null }) {
   const { values, errors, isHandedOff, setValue, submit, edit } = useEnquiryForm(initialService);
   const consentErrorId = useId();
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   return (
     <>
@@ -23,6 +25,7 @@ export function EnquiryForm({ initialService }: { initialService: string | null 
               name="name"
               autoComplete="name"
               maxLength={100}
+              placeholder="Your full name"
               value={values.name}
               onChange={(event) => setValue('name', event.target.value)}
             />
@@ -37,6 +40,7 @@ export function EnquiryForm({ initialService }: { initialService: string | null 
               type="tel"
               autoComplete="tel"
               maxLength={20}
+              placeholder="+91 98765 43210"
               value={values.mobile}
               onChange={(event) => setValue('mobile', event.target.value)}
             />
@@ -51,6 +55,7 @@ export function EnquiryForm({ initialService }: { initialService: string | null 
               type="email"
               autoComplete="email"
               maxLength={150}
+              placeholder="name@example.com"
               value={values.email}
               onChange={(event) => setValue('email', event.target.value)}
             />
@@ -140,6 +145,7 @@ export function EnquiryForm({ initialService }: { initialService: string | null 
               {...control}
               name="description"
               maxLength={DESCRIPTION_LIMIT}
+              placeholder="Tell us about your project, manuscript, data, or printing requirements..."
               value={values.description}
               onChange={(event) => setValue('description', event.target.value)}
             />
@@ -148,17 +154,22 @@ export function EnquiryForm({ initialService }: { initialService: string | null 
 
         <fieldset className={styles.choices}>
           <legend>Preferred Consultation</legend>
-          {(['Online', 'Offline'] as const).map((option) => (
-            <label key={option}>
-              <input
-                type="radio"
-                name="consultation"
-                checked={values.consultation === option}
-                onChange={() => setValue('consultation', option)}
-              />
-              {option}
-            </label>
-          ))}
+          <div className={styles.choiceRow}>
+            {(['Online', 'Offline'] as const).map((option) => (
+              <label
+                key={option}
+                className={cx(styles.choiceTile, values.consultation === option && styles.choiceActive)}
+              >
+                <input
+                  type="radio"
+                  name="consultation"
+                  checked={values.consultation === option}
+                  onChange={() => setValue('consultation', option)}
+                />
+                {option}
+              </label>
+            ))}
+          </div>
         </fieldset>
 
         <FormField label="Expected Completion Date" error={errors.completionDate}>
@@ -181,35 +192,52 @@ export function EnquiryForm({ initialService }: { initialService: string | null 
           wide
         >
           {(control) => (
-            <input
-              {...control}
-              name="file"
-              type="file"
-              onChange={(event) => setValue('file', event.target.files?.[0] ?? null)}
-            />
+            <div className={styles.fileWrap}>
+              <input
+                {...control}
+                ref={fileInputRef}
+                name="file"
+                type="file"
+                onChange={(event) => setValue('file', event.target.files?.[0] ?? null)}
+              />
+              {values.file && (
+                <button
+                  type="button"
+                  className={styles.clearFile}
+                  onClick={() => {
+                    if (fileInputRef.current) fileInputRef.current.value = '';
+                    setValue('file', null);
+                  }}
+                >
+                  Remove
+                </button>
+              )}
+            </div>
           )}
         </FormField>
 
         <fieldset className={`${styles.choices} ${styles.wide}`}>
           <legend>Send enquiry using</legend>
-          <label>
-            <input
-              type="radio"
-              name="channel"
-              checked={values.channel === 'whatsapp'}
-              onChange={() => setValue('channel', 'whatsapp')}
-            />
-            WhatsApp
-          </label>
-          <label>
-            <input
-              type="radio"
-              name="channel"
-              checked={values.channel === 'email'}
-              onChange={() => setValue('channel', 'email')}
-            />
-            Email
-          </label>
+          <div className={styles.choiceRow}>
+            <label className={cx(styles.choiceTile, values.channel === 'whatsapp' && styles.choiceActive)}>
+              <input
+                type="radio"
+                name="channel"
+                checked={values.channel === 'whatsapp'}
+                onChange={() => setValue('channel', 'whatsapp')}
+              />
+              WhatsApp
+            </label>
+            <label className={cx(styles.choiceTile, values.channel === 'email' && styles.choiceActive)}>
+              <input
+                type="radio"
+                name="channel"
+                checked={values.channel === 'email'}
+                onChange={() => setValue('channel', 'email')}
+              />
+              Email
+            </label>
+          </div>
         </fieldset>
 
         <div className={styles.wide}>

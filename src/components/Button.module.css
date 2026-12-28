@@ -6,11 +6,11 @@
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  min-height: 50px;
-  padding: 0.7rem 1.4rem;
+  min-height: 48px;
+  padding: 0.7rem 1.45rem;
   border: 1px solid transparent;
   border-radius: var(--radius);
-  font-size: 1rem;
+  font-size: 0.975rem;
   font-weight: 650;
   line-height: 1.25;
   text-align: center;
@@ -20,7 +20,8 @@
     background-color 0.25s,
     border-color 0.25s,
     color 0.25s,
-    scale 0.25s var(--ease);
+    box-shadow 0.25s var(--ease),
+    transform 0.25s var(--ease);
 }
 
 .button svg {
@@ -48,53 +49,63 @@
 .primary {
   background: var(--gold);
   color: var(--navy);
+  box-shadow: 0 4px 14px rgb(189 145 53 / 28%);
 }
 
 .navy {
   background: var(--navy);
   color: var(--white);
+  box-shadow: 0 4px 14px rgb(11 29 58 / 18%);
 }
 
 .outline {
   border-color: var(--navy);
+  background: transparent;
   color: var(--navy);
 }
 
 .outlineLight {
-  border-color: #6d7f9d;
+  border-color: rgb(211 220 234 / 38%);
+  background: rgb(255 255 255 / 4%);
   color: var(--white);
 }
 
 .whatsapp {
   background: #0f7a45;
   color: var(--white);
+  box-shadow: 0 4px 14px rgb(15 122 69 / 22%);
 }
 
 @media (hover: hover) {
   .primary:hover {
     background: var(--gold-light);
+    box-shadow: 0 8px 22px rgb(224 189 107 / 32%);
   }
 
   .navy:hover {
     background: var(--navy-raised);
+    box-shadow: 0 8px 22px rgb(11 29 58 / 26%);
   }
 
   .outline:hover {
     background: var(--navy);
     color: var(--white);
+    box-shadow: 0 8px 20px rgb(11 29 58 / 18%);
   }
 
   .outlineLight:hover {
     border-color: var(--gold-light);
+    background: rgb(224 189 107 / 10%);
     color: var(--gold-light);
   }
 
   .whatsapp:hover {
     background: #0b6338;
+    box-shadow: 0 8px 20px rgb(15 122 69 / 28%);
   }
 
   .button:hover {
-    scale: 1.03;
+    transform: translateY(-2px);
   }
 
   .button:hover::before {
@@ -109,5 +120,5 @@
 }
 
 .button:active {
-  scale: 0.97;
+  transform: translateY(0) scale(0.985);
 }

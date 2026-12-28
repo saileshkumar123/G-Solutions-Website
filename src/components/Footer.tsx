@@ -1,3 +1,4 @@
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router';
 import emblem from '../assets/emblem.webp';
 import { contact, mailtoUrl, whatsappUrl } from '../config/contact';
@@ -36,7 +37,7 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className={`container ${styles.grid}`}>
         <Reveal className={styles.brand}>
-          <img src={emblem} alt="" width={96} height={81} loading="lazy" />
+          <img src={emblem} alt="" width={84} height={70} loading="lazy" />
           <strong>{contact.company}</strong>
           <span className={styles.tagline}>{contact.tagline}</span>
           <p>
@@ -55,14 +56,23 @@ export function Footer() {
 
         <Reveal index={3}>
           <h2>Contact</h2>
-          <ul>
+          <ul className={styles.contactList}>
             <li>
-              <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
+              <a href={contact.phoneHref} className={styles.contactItem}>
+                <Phone size={16} aria-hidden="true" />
+                <span>{contact.phoneDisplay}</span>
+              </a>
             </li>
             <li>
-              <a href={mailtoUrl()}>{contact.email}</a>
+              <a href={mailtoUrl()} className={styles.contactItem}>
+                <Mail size={16} aria-hidden="true" />
+                <span>{contact.email}</span>
+              </a>
             </li>
-            <li>{contact.location}</li>
+            <li className={styles.contactItem}>
+              <MapPin size={16} aria-hidden="true" />
+              <span>{contact.location}</span>
+            </li>
           </ul>
           <div className={styles.social}>
             <a href={contact.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram">

@@ -24,6 +24,7 @@ export default function IntegrityPage() {
   return (
     <>
       <PageHero
+        eyebrow="Academic Integrity"
         title="Responsible Academic & Research Support"
         lead="We believe academic development should be built on honesty, originality and genuine learning."
         image="academic-integrity"

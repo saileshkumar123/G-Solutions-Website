@@ -1,3 +1,13 @@
+import {
+  BookMarked,
+  BookOpen,
+  Compass,
+  FileEdit,
+  FileSpreadsheet,
+  MessageSquareText,
+  Search,
+  Send,
+} from 'lucide-react';
 import { Button } from '../components/Button';
 import { CtaBand } from '../components/CtaBand';
 import { FeatureGrid } from '../components/FeatureGrid';
@@ -9,34 +19,42 @@ import { usePageMeta } from '../hooks/usePageMeta';
 
 const researchServices = [
   {
+    icon: Compass,
     title: 'Research Topic Consultation',
     text: 'Guidance on identifying research areas, developing research questions and assessing the academic scope of a proposed topic.',
   },
   {
+    icon: Search,
     title: 'Literature Search Guidance',
     text: 'Support in identifying relevant scientific literature and organizing references from appropriate academic sources.',
   },
   {
+    icon: FileEdit,
     title: 'Manuscript Editing',
     text: 'Grammar correction, language improvement, clarity and consistency checks.',
   },
   {
+    icon: BookOpen,
     title: 'Journal Selection Guidance',
     text: 'Assistance in evaluating journal scope, publication policies, indexing claims, author guidelines and publication charges.',
   },
   {
+    icon: BookMarked,
     title: 'Reference Management',
     text: 'Vancouver, APA and other citation styles as required by the institution or journal.',
   },
   {
+    icon: FileSpreadsheet,
     title: 'Manuscript Formatting',
     text: 'Formatting according to the target journal’s author instructions.',
   },
   {
+    icon: Send,
     title: 'Publication Submission Guidance',
     text: 'Assistance with preparing submission files, cover letters and documentation.',
   },
   {
+    icon: MessageSquareText,
     title: 'Reviewer Response Formatting',
     text: 'Support in organizing responses to reviewer comments and preparing revision documents.',
   },
@@ -63,6 +81,7 @@ export default function ResearchPage() {
   return (
     <>
       <PageHero
+        eyebrow="Research & Publication"
         title="Make Your Research Professionally Presentable"
         lead="Manuscript preparation assistance, editing, formatting and publication-related guidance for researchers and students."
         image="research-publication"

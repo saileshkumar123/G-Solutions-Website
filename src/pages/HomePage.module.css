@@ -1,4 +1,4 @@
-/* Services: two wide cards, then three */
+/* Services: two featured cards, then three */
 
 .services {
   display: grid;
@@ -10,39 +10,52 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border: 1px solid transparent;
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--white);
+  box-shadow: var(--shadow-xs);
   text-decoration: none;
   transition:
-    translate 0.4s var(--ease),
-    border-color 0.4s,
-    box-shadow 0.4s var(--ease);
+    transform 0.35s var(--ease),
+    border-color 0.35s,
+    box-shadow 0.35s var(--ease);
 }
 
 .service a:active {
-  translate: 0 -2px;
+  transform: translateY(-2px);
   border-color: var(--gold);
 }
 
 .servicePhoto {
   composes: frame from '../components/Photo.module.css';
+  flex: none;
 }
 
 .servicePhoto img {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
 }
 
 .serviceBody {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 1.6rem;
+  padding: 1.5rem 1.6rem 1.65rem;
+}
+
+.serviceIndex {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  color: var(--gold-ink);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
 .serviceBody p {
-  margin: 0.6rem 0 1.25rem;
+  margin: 0.55rem 0 1.35rem;
   color: var(--muted);
+  font-size: 0.975rem;
 }
 
 .serviceLink {
@@ -61,8 +74,8 @@
 @media (hover: hover) {
   .service a:hover {
     border-color: var(--gold);
-    box-shadow: 0 20px 44px rgb(11 29 58 / 15%);
-    translate: 0 -8px;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-6px);
   }
 
   .service a:hover .serviceLink svg {
@@ -79,8 +92,26 @@
     grid-column: span 3;
   }
 
+  .servicePhoto img {
+    height: 225px;
+    aspect-ratio: auto;
+  }
+
   .service:last-child {
     grid-column: span 6;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 979px) {
+  .service:last-child a {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: stretch;
+  }
+
+  .service:last-child .servicePhoto img {
+    height: 100%;
+    min-height: 225px;
   }
 }
 
@@ -98,34 +129,52 @@
 }
 
 .whyList {
-  margin: 2rem 0 2.25rem;
+  margin: 1.75rem 0 2.25rem;
 }
 
 .who {
+  position: relative;
+  overflow: hidden;
   align-self: start;
-  padding: clamp(1.75rem, 4vw, 2.75rem);
+  padding: clamp(1.75rem, 4vw, 2.5rem);
   border-radius: var(--radius-lg);
   border: 1px solid var(--navy-line);
-  background: var(--navy);
+  background:
+    radial-gradient(circle at top right, rgb(224 189 107 / 14%), transparent 55%),
+    linear-gradient(160deg, var(--navy) 0%, #091832 100%);
   color: var(--on-navy);
+  box-shadow: var(--shadow-md);
   transition:
-    translate 0.4s var(--ease),
-    border-color 0.4s,
-    box-shadow 0.4s var(--ease);
+    transform 0.35s var(--ease),
+    border-color 0.35s,
+    box-shadow 0.35s var(--ease);
 }
 
 .who h2 {
   color: var(--white);
-  font-size: 1.75rem;
+  font-size: 1.7rem;
 }
 
 .who ul {
-  margin: 1.25rem 0 1.5rem;
+  margin: 1.25rem 0 1.65rem;
 }
 
 .who li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
   padding: 0.65rem 0;
   border-bottom: 1px solid var(--navy-line);
+  transition: color 0.25s;
+}
+
+.who li::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-light);
 }
 
 .who a {
@@ -137,10 +186,6 @@
   text-underline-offset: 4px;
 }
 
-.who li {
-  transition: color 0.25s;
-}
-
 .who a svg {
   transition: transform 0.3s var(--ease);
 }
@@ -148,12 +193,12 @@
 @media (hover: hover) {
   .who:hover {
     border-color: var(--gold);
-    box-shadow: 0 20px 44px rgb(11 29 58 / 22%);
-    translate: 0 -6px;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-5px);
   }
 
   .who li:hover {
-    color: var(--gold-light);
+    color: var(--white);
   }
 
   .who a:hover svg {
@@ -163,8 +208,8 @@
 
 @media (min-width: 980px) {
   .whyAndWho {
-    grid-template-columns: 1.5fr 1fr;
-    gap: 5rem;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 4.5rem;
     align-items: center;
   }
 }
@@ -173,26 +218,38 @@
 
 .promises {
   display: grid;
-  gap: 2.5rem;
+  gap: 1.5rem;
 }
 
 .promises li {
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--navy-line);
+  padding: 1.85rem;
+  border: 1px solid var(--navy-line);
+  border-radius: var(--radius-lg);
+  background: rgb(255 255 255 / 4%);
+  transition:
+    border-color 0.3s,
+    background-color 0.3s,
+    transform 0.35s var(--ease);
 }
 
 .power {
   display: block;
   color: var(--gold-light);
   font-family: var(--font-display);
-  font-size: clamp(4rem, 8vw, 6rem);
+  font-size: clamp(3.5rem, 7vw, 5.25rem);
   line-height: 1;
-  transition: translate 0.4s var(--ease);
+  transition: transform 0.35s var(--ease);
 }
 
 @media (hover: hover) {
+  .promises li:hover {
+    border-color: var(--gold);
+    background: rgb(255 255 255 / 7%);
+    transform: translateY(-4px);
+  }
+
   .promises li:hover .power {
-    translate: 0 -6px;
+    transform: translateY(-4px);
   }
 }
 
@@ -206,7 +263,7 @@
 }
 
 .promises h3 {
-  margin: 1rem 0 0.4rem;
+  margin: 0.9rem 0 0.4rem;
   font-size: 1.375rem;
 }
 

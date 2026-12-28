@@ -1,3 +1,4 @@
+import { Activity, Beaker, ClipboardCheck, FlaskConical, Microscope } from 'lucide-react';
 import { Button } from '../components/Button';
 import { CheckList } from '../components/CheckList';
 import { CtaBand } from '../components/CtaBand';
@@ -23,22 +24,27 @@ const documentationServices = [
 
 const researchAreas = [
   {
+    icon: Beaker,
     title: 'Preformulation Studies',
     text: 'Documentation of solubility, compatibility and other genuine preformulation findings.',
   },
   {
+    icon: FlaskConical,
     title: 'Formulation Development',
     text: 'Organization of formulation compositions, process details and evaluation observations.',
   },
   {
+    icon: Microscope,
     title: 'Pharmaceutical Analysis',
     text: 'Presentation of assay, calibration, analytical methods and validation findings.',
   },
   {
+    icon: ClipboardCheck,
     title: 'Dosage Form Evaluation',
     text: 'Documentation of appropriate physical and pharmaceutical evaluation parameters.',
   },
   {
+    icon: Activity,
     title: 'Stability Studies',
     text: 'Organization of genuine stability observations and results.',
   },
@@ -63,6 +69,7 @@ export default function ScientificPage() {
   return (
     <>
       <PageHero
+        eyebrow="Scientific Documentation"
         title="Present Your Scientific Work with Clarity and Accuracy"
         lead="We assist students and researchers in presenting genuine laboratory observations, analytical results, graphs, tables and experimental documentation."
         image="scientific-documentation"

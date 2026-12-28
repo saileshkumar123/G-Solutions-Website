@@ -9,6 +9,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHero
+        eyebrow="Legal"
         title="Your Privacy Matters"
         lead="G³ SOLUTIONS respects customer privacy and aims to handle personal information and academic documents responsibly."
       />

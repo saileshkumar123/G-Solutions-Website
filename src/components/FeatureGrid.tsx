@@ -19,7 +19,11 @@ export function FeatureGrid({ features, columns = 3 }: FeatureGridProps) {
     <ul className={cx(styles.grid, columns === 4 && styles.four)}>
       {features.map(({ title, text, icon: Icon }, index) => (
         <Reveal as="li" key={title} index={index % columns} className={styles.feature}>
-          {Icon && <Icon size={28} strokeWidth={1.6} aria-hidden="true" />}
+          {Icon && (
+            <span className={styles.iconWrap} aria-hidden="true">
+              <Icon size={22} strokeWidth={1.8} />
+            </span>
+          )}
           <h3>{title}</h3>
           <p>{text}</p>
         </Reveal>

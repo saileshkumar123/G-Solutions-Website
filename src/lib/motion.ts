@@ -2,14 +2,14 @@ import { stagger, type Variants } from 'motion/react';
 
 /** Shared timing, so every animation on the site feels related. */
 export const ease = [0.22, 1, 0.36, 1] as const;
-export const duration = { fast: 0.2, base: 0.6, slow: 0.9 };
+export const duration = { fast: 0.18, base: 0.45, slow: 0.7 };
 
 /** Phones get shorter movement and no parallax. */
 export const isSmallScreen = window.matchMedia('(max-width: 767px)').matches;
 const distance = isSmallScreen ? 0.5 : 1;
 
 /** Starts a reveal once the element is slightly inside the screen, and only once. */
-export const revealViewport = { once: true, margin: '0px 0px -60px 0px' };
+export const revealViewport = { once: true, margin: '0px 0px -24px 0px' };
 
 /** Every variant moves from `hidden` to `visible`. Slides are named after the side they enter from. */
 export const revealVariants = {

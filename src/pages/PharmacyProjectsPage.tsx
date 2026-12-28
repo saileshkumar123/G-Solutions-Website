@@ -122,6 +122,7 @@ export default function PharmacyProjectsPage() {
   return (
     <>
       <PageHero
+        eyebrow="Pharmacy Projects"
         title="Turn Your Research Ideas into Structured Academic Work"
         lead="Pharmacy-focused project guidance and documentation support for Diploma, Undergraduate, Postgraduate and Doctoral-level students."
         image="pharmacy-projects"
@@ -168,7 +169,7 @@ export default function PharmacyProjectsPage() {
 
       <Section tone="paper">
         <div className={styles.levels}>
-          <Reveal variant="slideLeft">
+          <Reveal variant="slideLeft" className={styles.levelCard}>
             <h2>M.Pharm Project Support</h2>
             <p>Specialized academic and research guidance for postgraduate students.</p>
             <ul className={styles.areas}>
@@ -183,7 +184,7 @@ export default function PharmacyProjectsPage() {
               documentation, data presentation, thesis formatting and manuscript preparation assistance.
             </p>
           </Reveal>
-          <Reveal index={1} variant="slideRight">
+          <Reveal index={1} variant="slideRight" className={styles.levelCard}>
             <h2>Pharm.D Academic Support</h2>
             <div className={styles.levelList}>
               <CheckList items={pharmdSupport} />

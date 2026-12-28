@@ -1,15 +1,30 @@
 .accordion {
-  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 0.85rem;
+  max-width: 54rem;
+  margin-inline: auto;
 }
 
 .item {
-  border-bottom: 1px solid var(--line);
+  padding-inline: 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-xs);
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s var(--ease);
+}
+
+.item:has(button[aria-expanded='true']) {
+  border-color: rgb(189 145 53 / 55%);
+  box-shadow: var(--shadow-sm);
 }
 
 .question {
   font-family: var(--font-body);
-  font-size: 1.1875rem;
-  font-weight: 600;
+  font-size: 1.125rem;
+  font-weight: 650;
   letter-spacing: 0;
   line-height: 1.4;
 }
@@ -18,11 +33,12 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.25rem;
   width: 100%;
-  padding: 1.3rem 0;
+  padding: 1.2rem 0;
   border: 0;
   background: none;
+  color: var(--navy);
   text-align: left;
   cursor: pointer;
   transition: color 0.2s;
@@ -30,13 +46,19 @@
 
 .question svg {
   flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0.45rem;
+  border-radius: 50%;
+  background: var(--paper);
   color: var(--gold-ink);
   transition:
     transform 0.35s var(--ease),
-    translate 0.3s var(--ease);
+    background-color 0.25s;
 }
 
 .question button[aria-expanded='true'] svg {
+  background: var(--paper-warm);
   transform: rotate(180deg);
 }
 
@@ -45,12 +67,16 @@
 }
 
 @media (hover: hover) {
+  .item:hover {
+    border-color: var(--gold);
+  }
+
   .question button:hover {
     color: var(--gold-ink);
   }
 
   .question button:hover svg {
-    translate: 0 3px;
+    background: var(--paper-warm);
   }
 }
 
@@ -59,6 +85,7 @@
 }
 
 .panel p {
-  padding-bottom: 1.5rem;
+  padding-bottom: 1.35rem;
   color: var(--muted);
+  line-height: 1.65;
 }

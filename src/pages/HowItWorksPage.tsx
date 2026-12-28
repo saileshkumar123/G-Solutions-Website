@@ -45,18 +45,20 @@ export default function HowItWorksPage() {
   return (
     <>
       <PageHero
+        eyebrow="How It Works"
         title="Simple, Transparent and Organized"
         lead="Seven clear steps from your first enquiry to final delivery."
         image="how-it-works"
       />
-      <Section>
+      <Section tone="paper">
         <div ref={timelineRef} className={styles.timeline}>
           <m.div className={styles.progress} style={{ scaleY: scrollYProgress }} aria-hidden="true" />
           <ol className={styles.steps}>
             {steps.map(({ title, text }, index) => (
               <Reveal as="li" key={title} variant="slideLeft" className={styles.step}>
                 <span className={styles.number}>{index + 1}</span>
-                <div>
+                <div className={styles.card}>
+                  <span className={styles.stepLabel}>Step {String(index + 1).padStart(2, '0')}</span>
                   <h2>{title}</h2>
                   <p>{text}</p>
                 </div>

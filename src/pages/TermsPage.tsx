@@ -9,7 +9,7 @@ export default function TermsPage() {
 
   return (
     <>
-      <PageHero title="Terms of Service" lead="The terms that apply when you use our services." />
+      <PageHero eyebrow="Legal" title="Terms of Service" lead="The terms that apply when you use our services." />
       <LegalText>
         <ol>
           <li>Customers must provide accurate information and genuine source documents.</li>

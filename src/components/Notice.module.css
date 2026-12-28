@@ -1,17 +1,32 @@
 .notice {
   display: flex;
+  align-items: flex-start;
   gap: 1.1rem;
-  margin-top: clamp(2.25rem, 4vw, 3.25rem);
-  padding: 1.5rem;
+  margin-top: clamp(2.25rem, 4vw, 3rem);
+  padding: 1.4rem 1.5rem;
+  border: 1px solid rgb(189 145 53 / 28%);
+  border-left: 4px solid var(--gold);
   border-radius: var(--radius-lg);
-  background: #f8f2e3;
+  background: var(--paper-warm);
+  box-shadow: var(--shadow-xs);
 }
 
 .notice svg {
   flex: none;
+  padding: 0.45rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgb(189 145 53 / 18%);
   color: var(--gold-ink);
 }
 
+.notice h3 {
+  font-size: 1.0625rem;
+}
+
 .notice p {
-  margin-top: 0.35rem;
+  margin-top: 0.3rem;
+  color: var(--ink);
+  font-size: 0.975rem;
 }

@@ -1,42 +1,58 @@
 .float {
   position: fixed;
-  right: 1.1rem;
-  bottom: 1.1rem;
-  z-index: 15;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  z-index: 20;
   display: grid;
   place-items: center;
-  width: 58px;
-  height: 58px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   background: var(--whatsapp);
   color: var(--white);
-  box-shadow: 0 6px 20px rgb(11 29 58 / 28%);
-  transition: scale 0.3s var(--ease);
+  box-shadow:
+    0 8px 24px rgb(11 29 58 / 26%),
+    0 2px 10px rgb(37 211 102 / 34%);
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
 }
 
 .float:focus-visible {
   border-radius: 50%;
 }
 
+@media (min-width: 640px) {
+  .float {
+    right: 1.25rem;
+    bottom: 1.25rem;
+    width: 56px;
+    height: 56px;
+  }
+}
+
 @media (hover: hover) {
   .float:hover {
-    scale: 1.07;
+    transform: translateY(-3px) scale(1.06);
+    box-shadow:
+      0 12px 28px rgb(11 29 58 / 30%),
+      0 4px 14px rgb(37 211 102 / 45%);
   }
 }
 
 .float:active {
-  scale: 0.95;
+  transform: scale(0.95);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .float {
-    animation: arrive 0.6s var(--ease) 1.2s backwards;
+    animation: arrive 0.55s var(--ease) 0.9s backwards;
   }
 }
 
 @keyframes arrive {
   from {
     opacity: 0;
-    transform: translateY(20px) scale(0.6);
+    transform: translateY(18px) scale(0.7);
   }
 }

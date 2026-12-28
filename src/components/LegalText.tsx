@@ -6,7 +6,7 @@ import { Section } from './Section';
 /** Readable column for policy pages. */
 export function LegalText({ children }: { children: ReactNode }) {
   return (
-    <Section>
+    <Section tone="paper">
       <Reveal className={styles.text}>{children}</Reveal>
     </Section>
   );

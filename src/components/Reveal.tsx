@@ -21,7 +21,7 @@ export function Reveal({ children, className, index = 0, as = 'div', variant = '
       initial="hidden"
       whileInView="visible"
       viewport={revealViewport}
-      transition={{ duration: duration.base, delay: index * 0.07, ease }}
+      transition={{ duration: duration.base, delay: index * 0.05, ease }}
     >
       {children}
     </Tag>

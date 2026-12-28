@@ -6,33 +6,29 @@ import { Backdrop } from './Backdrop';
 import styles from './PageHero.module.css';
 import { Parallax } from './Parallax';
 import { Photo } from './Photo';
-import { Reveal } from './Reveal';
-import { TextReveal } from './TextReveal';
 
 interface PageHeroProps {
   title: string;
+  eyebrow?: string;
   lead?: string;
   image?: ImageName;
   children?: ReactNode;
 }
 
-export function PageHero({ title, lead, image, children }: PageHeroProps) {
+export function PageHero({ title, eyebrow, lead, image, children }: PageHeroProps) {
   return (
     <section className={cx(styles.hero, image && styles.withImage)}>
       <Backdrop />
       <div className={cx('container', styles.inner)}>
         <div className={styles.copy}>
-          <TextReveal as="h1" text={title} />
-          {lead && (
-            <Reveal index={3}>
-              <p>{lead}</p>
-            </Reveal>
+          {eyebrow && (
+            <div className={styles.eyebrow}>
+              <span>{eyebrow}</span>
+            </div>
           )}
-          {children && (
-            <Reveal index={5} className={styles.actions}>
-              {children}
-            </Reveal>
-          )}
+          <h1>{title}</h1>
+          {lead && <p className={styles.lead}>{lead}</p>}
+          {children && <div className={styles.actions}>{children}</div>}
         </div>
       </div>
       {image && (
